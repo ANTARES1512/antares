@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Missing Periods — ANTARES</title>
+<meta name="description" content="5.47 million catalogued variable stars have no measured period. The gap is not random: it falls exactly on the classes that carry the physics of rotation and age.">
+<meta property="og:title" content="The Missing Periods">
+<meta property="og:description" content="Half the world's variable-star catalogue has never had its cycle measured.">
+<meta property="og:type" content="article">
+<link rel="icon" href="assets/logo_mark.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="assets/logo_mark.svg" alt=""><span>Antares</span></a>
+    <nav>
+      <a href="index.html">Articles</a>
+      <a href="about.html">About</a>
+      <a href="index.html#subscribe">Subscribe</a>
+    </nav>
+  </div>
+</header>
+
+<article class="post">
+  <div class="head">
+    <div class="kicker">Issue 01 · Data</div>
+    <h1>The Missing Periods</h1>
+    <p class="dek">
+      More than ten million stars are catalogued as variable. For 5,470,795 of them,
+      nobody has measured how long the cycle lasts. The gap is not random — it falls
+      precisely on the classes that carry the physics of rotation, and therefore of age.
+    </p>
+    <div class="byline">
+      <span>By the ANTARES editorial desk</span>
+      <span>26 November 2026</span>
+      <span>14 min read</span>
+    </div>
+  </div>
+
+  <p class="lead">
+    There is a sentence that appears in almost every press release about variable stars:
+    <em>astronomers have catalogued millions of them</em>. It is true. What the sentence
+    leaves out is that for more than half of those stars, the one number that makes the
+    catalogue useful has never been measured.
+  </p>
+
+  <p>
+    The AAVSO International Variable Star Index — VSX, the reference list of everything
+    known to vary — contained <strong>10,305,141 entries</strong> when we queried it. Of
+    those, <strong>4,834,346 carry a period</strong>. The remaining <strong>5,470,795</strong>
+    do not. That is 53.1 per cent of the catalogue: stars whose variation is documented,
+    whose type is often assigned, and whose cycle is unknown.
+  </p>
+
+  <p>
+    The query is not exotic. It is two columns of the public VizieR release of VSX, and
+    anyone with a terminal can repeat it in ninety seconds:
+  </p>
+
+  <blockquote>
+    viz-bin/asu-tsv?-source=B/vsx/vsx&amp;-out=Period,Type&amp;-out.max=unlimited
+  </blockquote>
+
+  <p>
+    Crop that same table to a single square degree around the open cluster field at
+    right ascension 120°, declination −30°, and the situation gets worse, not better:
+    2,677 catalogued variables, 2,056 without a period. Seventy-seven per cent. Dense
+    fields, surveyed by sky-scanning instruments, are where the missing numbers pile up.
+  </p>
+
+  <h2>What a period actually buys you</h2>
+
+  <p>
+    Amplitude tells you that a star changes. Period tells you what it <em>is</em>.
+    A 0.3-day dimming that repeats perfectly is a contact binary: two stars sharing an
+    envelope, orbiting so close that they complete a revolution in hours. The same
+    amplitude on a 300-day quasi-cycle is a pulsating red giant a hundred times larger.
+    From the light curve alone, without the period, the two can look like the same object.
+  </p>
+
+  <p>
+    The deeper consequence is age. In 1972, Andrew Skumanich showed that a star spins
+    down as it ages, its rotation period growing roughly as the square root of time.
+    Thirty years later, Sydney Barnes turned that relation into a clock — gyrochronology —
+    in which a measured rotation period plus a colour gives a stellar age, for stars whose
+    age is otherwise almost impossible to obtain. The clock needs no spectrum, no
+    asteroseismology, no cluster membership. It needs one number: the period.
+  </p>
+
+  <p>
+    Which brings us to the awkward column in the table.
+  </p>
+
+  <h2>The gap is where the physics is</h2>
+
+  <p>
+    Of the 5.47 million entries without a period, the largest single block is labelled
+    <span style="font-family:var(--mono);font-size:.9em;color:var(--gold2)">ROT</span> —
+    rotating, spotted stars. There are <strong>2,352,209</strong> of them in VSX, and
+    <strong>1,809,758</strong> have no period. Seventy-seven per cent.
+  </p>
+
+  <p>
+    These are precisely the objects gyrochronology depends on. A catalogue can list them
+    by the million and still be useless for dating a population, because the dating
+    parameter is the one that is missing.
+  </p>
+
+  <table>
+    <thead>
+      <tr><th>VSX class</th><th style="text-align:right">Entries</th><th style="text-align:right">No period</th><th style="text-align:right">Missing</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>ROT — rotating, spotted</td><td class="num">2,352,209</td><td class="num">1,809,758</td><td class="num">77%</td></tr>
+      <tr><td>L — long period, irregular</td><td class="num">1,604,624</td><td class="num">1,604,315</td><td class="num">100%</td></tr>
+      <tr><td>RS — RS CVn binaries</td><td class="num">719,276</td><td class="num">615,600</td><td class="num">86%</td></tr>
+      <tr><td>DSCT | GDOR | SXPHE — pulsators</td><td class="num">717,919</td><td class="num">644,753</td><td class="num">90%</td></tr>
+      <tr><td>S — suspected variables</td><td class="num">493,287</td><td class="num">493,125</td><td class="num">100%</td></tr>
+      <tr><td>ELL — ellipsoidal</td><td class="num">85,078</td><td class="num">55,214</td><td class="num">65%</td></tr>
+      <tr><td>E — eclipsing binaries</td><td class="num">1,987,822</td><td class="num">321</td><td class="num">0.02%</td></tr>
+      <tr><td>RRAB — RR Lyrae, ab type</td><td class="num">189,789</td><td class="num">39</td><td class="num">0.02%</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    The bottom two rows are the diagnosis. Eclipsing binaries and RR Lyrae are almost
+    perfectly complete — 0.02 per cent missing. These are the classes with sharp,
+    high-amplitude, strictly periodic signals: easy to find, easy to fold, and therefore
+    finished decades ago. The incompleteness sits entirely in the classes with soft,
+    quasi-periodic, low-amplitude signals — the ones where period-finding is a research
+    problem rather than a routine.
+  </p>
+
+  <div class="pull">
+    A catalogue records what an instrument detected. It records what people had time to
+    measure far less faithfully.
+  </div>
+
+  <h2>Why rotating stars resist</h2>
+
+  <p>
+    A spotted star is not a clock. Its brightness varies because dark regions on the
+    surface rotate in and out of view — but the spots grow, shrink, migrate in latitude
+    and disappear over months. The signal is real, periodic, and unstable. Where an
+    eclipsing binary gives you the same sharp shape every orbit, a spotted star gives you
+    a smeared, drifting wave.
+  </p>
+
+  <p>
+    Add the observing pattern and it gets worse. Ground-based surveys observe at night, so
+    a 1-day alias sits on top of every measurement: a period of 3.0 days and a period of
+    0.75 days can produce indistinguishable folded curves from a single site. Disentangling
+    them requires observations separated by months, or from a different longitude, or from
+    space. This is why the same star can appear in three catalogues with three periods, and
+    why cautious cataloguers leave the field blank rather than publish a guess.
+  </p>
+
+  <h2>The Gaia paradox</h2>
+
+  <p>
+    Gaia should have solved this. Its third data release identified 10,509,536 variable
+    sources and classified 9,976,881 of them into 24 types — a tenfold jump over the
+    previous release, and one of the largest time-domain catalogues ever assembled.
+  </p>
+
+  <p>
+    But Gaia's sampling is sparse and uneven: 34 months of scanning, with each star caught
+    a few dozen times, at intervals set by the satellite's rotation rather than by the
+    star. For well-behaved periodic signals this is enough. For spotted rotators it is
+    marginal, and the dedicated processing that produces proper rotation periods covers
+    only 474,026 objects — a quarter of the rotators in VSX alone.
+  </p>
+
+  <p>
+    So the two great catalogues have the same shape. Both are enormous. Both are dominated,
+    in the classes that matter for stellar ages, by entries whose period is absent,
+    uncertain, or flagged as provisional.
+  </p>
+
+  <h2>The honest caveat</h2>
+
+  <p>
+    Not all 5.47 million missing periods are a scandal. The single largest block after
+    ROT is class <span style="font-family:var(--mono);font-size:.9em;color:var(--gold2)">L</span>:
+    1.6 million long-period variables, 100 per cent of which lack a period. Many of these
+    are semi-regular pulsators with multiple simultaneous periods that drift from cycle to
+    cycle. For them, "the period" is not a well-posed quantity — a catalogue that insisted
+    on one number would be lying. The same is true of much of the 493,125 "suspected"
+    entries: they were flagged as possibly variable, and a period would be premature.
+  </p>
+
+  <p>
+    Remove those, and roughly 3.4 million objects remain where a period is both meaningful
+    and simply absent. That is still a larger sample than the entire Gaia DR3 eclipsing
+    binary catalogue, and it is measurable with data that already exists.
+  </p>
+
+  <h2>What it would actually take</h2>
+
+  <p>
+    The photons are not the problem. TESS has photographed most of the sky every two years
+    since 2018; the full-frame images are public; the cadence is 10 or 30 minutes, enough
+    for periods from a few hours to a few dozen days. Rubin will add a decade of repeated
+    imaging from the ground. The raw material for millions of rotation periods is already
+    in the archive.
+  </p>
+
+  <p>
+    What is missing is attention. Period-finding at scale is unglamorous, sensitive to
+    assumptions, and produces results that are hard to check without looking at every
+    light curve. The bottleneck is not telescope time; it is the hours of skilled human
+    judgement required to decide, for each star, whether the peak in the periodogram is
+    the star or the observing calendar.
+  </p>
+
+  <p>
+    That is a strange kind of scientific debt. It is not a gap in coverage, not a limit of
+    instrument, and not a shortage of theory. It is a backlog of measurements that
+    everyone agrees are worth having and that nobody is paid to complete — and it sits in
+    the archive of the most productive survey in the history of astronomy, waiting for
+    someone to open it.
+  </p>
+
+  <h2>Sources and reproducibility</h2>
+  <div class="notes">
+    <ol>
+      <li>VSX entry counts, period completeness: VizieR <span style="font-family:var(--mono)">B/vsx</span>
+        (Watson, Henden &amp; Price 2006, updated 19 October 2026). Queried in full
+        (10,305,141 rows) on 26 November 2026; period values parsed as numeric, empty
+        fields counted as missing.</li>
+      <li>Field test at RA 120°, Dec −30°, radius 1°: same catalogue, 2,677 entries,
+        2,056 without period. Reproducible with the query given above and a cone search.</li>
+      <li>Gaia DR3 variability counts: Eyer et al. 2023, <em>Gaia Data Release 3. Summary
+        of the variability processing and analysis</em>, A&amp;A 674, A13. Counts of
+        10,509,536 variable sources, 9,976,881 classified, 474,026 solar-like rotation
+        modulation, 2,184,477 eclipsing binaries, 471,679 short-timescale variables.</li>
+      <li>Rotation–age relation: Skumanich 1972, ApJ 171, 565. Gyrochronology:
+        Barnes 2003, ApJ 586, 464.</li>
+      <li>Class definitions and type codes follow the VSX documentation.</li>
+    </ol>
+    <p style="margin-top:1.4rem">
+      Corrections: antares.journal@proton.me. Every error we are told about is published
+      in the article it affects.
+    </p>
+  </div>
+</article>
+
+<div class="rule"></div>
+<section>
+  <div class="sechead">Next</div>
+  <div class="grid">
+    <article class="card">
+      <div class="tag">Forthcoming · Instruments</div>
+      <h3>What a 3.2 gigapixel camera actually measures</h3>
+      <p>Rubin will photograph the same sky a thousand times. The hard part was never the sensor.</p>
+      <div class="meta">In preparation</div>
+    </article>
+    <article class="card">
+      <div class="tag">Forthcoming · Radio</div>
+      <h3>The quietest place in the sky is getting louder</h3>
+      <p>Satellite constellations are filling radio bands that radio astronomy assumed were empty.</p>
+      <div class="meta">In preparation</div>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <a class="brand" href="index.html"><img src="assets/logo_mark.svg" alt=""><span>Antares</span></a>
+    <nav>
+      <a href="index.html">Articles</a>
+      <a href="about.html">About</a>
+    </nav>
+    <p>ANTARES — A journal of astronomy · Independent · ISSN pending</p>
+  </div>
+</footer>
+
+</body>
+</html>
