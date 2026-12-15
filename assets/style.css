@@ -161,3 +161,28 @@ footer{border-top:1px solid rgba(201,162,39,.22); padding:3.4rem var(--pad) 4rem
   section{padding:3.6rem var(--pad)}
   .bar{gap:1rem}
 }
+
+/* ---------- finitions ---------- */
+h1.display, .post h1{text-wrap:balance}
+.dek, .standfirst{text-wrap:pretty}
+::selection{background:rgba(201,162,39,.32); color:#fff}
+a:focus-visible, .btn:focus-visible{outline:1px solid var(--gold); outline-offset:4px}
+
+@media(max-width:760px){
+  .hero{min-height:78vh}
+  .hero-inner{padding-bottom:4rem}
+  .stats{gap:1.8rem 2rem}
+  .post{padding-top:2.6rem}
+  .post h1{font-size:clamp(1.9rem,7vw,2.6rem)}
+  .post .dek{font-size:1.08rem}
+  .post table{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; white-space:nowrap}
+  .post blockquote{font-size:1.1rem; padding-left:1rem}
+  .pull{font-size:1.22rem}
+  .byline{gap:.6rem 1rem; font-size:.64rem}
+  .foot .brand span{font-size:.72rem}
+  .foot nav{margin-left:0; flex-wrap:wrap}
+}
+@media(max-width:420px){
+  nav a:nth-child(3){display:none}
+  .bar{padding-top:.85rem; padding-bottom:.85rem}
+}
