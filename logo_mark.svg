@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="ANTARES mark">
+  <defs>
+    <radialGradient id="s" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF3E0"/>
+      <stop offset="35%" stop-color="#F0A06A"/>
+      <stop offset="75%" stop-color="#C1440E"/>
+      <stop offset="100%" stop-color="#6E1C05"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" fill="#07080A"/>
+  <g transform="translate(100,100)">
+    <circle r="76" fill="none" stroke="#C9A227" stroke-width="1.8"/>
+    <circle r="64" fill="none" stroke="#C9A227" stroke-width="0.7" opacity="0.35"/>
+    <ellipse rx="25" ry="76" fill="none" stroke="#C9A227" stroke-width="0.9" opacity="0.45"/>
+    <ellipse rx="52" ry="76" fill="none" stroke="#C9A227" stroke-width="0.9" opacity="0.22"/>
+    <line x1="-76" y1="0" x2="76" y2="0" stroke="#C9A227" stroke-width="0.9" opacity="0.4"/>
+    <circle r="19" fill="url(#s)"/>
+    <g stroke="#FFD9B0" stroke-width="1.4" opacity="0.9" stroke-linecap="round">
+      <line x1="0" y1="-38" x2="0" y2="-27"/>
+      <line x1="0" y1="27" x2="0" y2="38"/>
+      <line x1="-38" y1="0" x2="-27" y2="0"/>
+      <line x1="27" y1="0" x2="38" y2="0"/>
+    </g>
+  </g>
+</svg>

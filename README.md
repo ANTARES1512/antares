@@ -1,37 +1,36 @@
-# ANTARES — A journal of astronomy
+# ANTARES — site statique
 
-Static site. No build step. Two desks.
+Journal d'astronomie. Trois pages publiques + un article par explication.
 
-## Structure
-```
-index.html                             page d'accueil (dernier article en haut)
-about.html                             manifeste, méthode, corrections
-why-your-head-is-older-than-your-feet.html   Explained 01
-article-the-missing-periods.html             Monograph 01
-assets/style.css                       feuille de style unique
-assets/hero.jpg                        visuel de une
-assets/logo_mark.svg                   emblème
-```
+## Contenu du dossier
 
-## Les deux rubriques
-| Desk | Cadence | Format |
-|---|---|---|
-| **Explained** | 1 par jour | ~900-1 200 mots, une seule idée, une seule mesure qui contredit une évidence |
-| **Monographs** | 1 par mois | 1 500-3 000 mots, données interrogées par nous-mêmes, sources primaires |
+| Fichier | Rôle |
+|---|---|
+| `index.html` | accueil : hero (dernier article), index daté, méthode |
+| `why-your-head-is-older-than-your-feet.html` | Explained 02 — Relativity (26 nov 2026) |
+| `article-the-missing-periods.html` | Explained 01 — Variable stars (25 nov 2026) |
+| `about.html` | à propos, méthode, corrections |
+| `assets/style.css` | la charte, en copie (les pages embarquent la même CSS en ligne) |
+| `assets/logo_mark.svg`, `logo_full.svg`, `logo_profile.png`, `logo_wordmark.png` | identité |
+| `.nojekyll` | empêche GitHub Pages d'ignorer certains fichiers |
 
-## Règle d'ordre — LE PLUS RÉCENT EN HAUT
-1. Dans la section `#explained`, la carte la plus récente est **la première** du bloc `<div class="grid">`.
-2. Idem pour `#monographs`.
-3. Le hero de `index.html` pointe **toujours** sur le dernier article paru.
-4. Numérotation : `Explained 01, 02, 03…` et `Monograph 01, 02…` **croissante**.
-   Le numéro le plus élevé = le plus récent, et il est en haut.
+## Déploiement
+
+1. Déposer le contenu du zip à la racine du dépôt (pas le zip).
+2. Settings → Pages → Source : `Deploy from a branch` → `main` → `/ (root)`.
+3. URL : `https://<compte>.github.io/<depot>/`.
+
+## Charte (v2, 26 nov 2026)
+
+- Fond `#05060A`, papier `#F4EFE3`, or `#C8A24A`, rouille `#C1440E`.
+- Fraunces (titres) · Source Serif 4 (texte) · IBM Plex Mono (métatdonnées) · Inter (interface).
+- Gabarit article : entête pleine largeur, corps en 70 caractères, sommaire collant en marge,
+  sections numérotées, tableaux défilants, sources en fin d'article.
+- Responsive : 1 colonne sous 940 px, tableaux en défilement horizontal, cibles tactiles ≥ 44 px.
+- Aucun traqueur, aucun cookie, aucune police chargée en local (Google Fonts avec repli système).
 
 ## Ajouter un article
-1. Copier `why-your-head-is-older-than-your-feet.html`, renommer, éditer.
-2. Ajouter une carte **en premier** dans la bonne section de `index.html`.
-3. Mettre à jour le hero si c'est le dernier paru.
-4. Uploader sur GitHub (Add file -> Upload files) et commit.
 
-## Deploy
-Settings -> Pages -> Deploy from a branch -> main -> / (root).
-URL : https://antares1512.github.io/antares/
+Les pages sont générées par `site_build.py` (gabarit + extraction du texte des articles).
+Pour un nouvel article : copier la structure d'une page existante, mettre à jour le bloc
+`.idx` de `index.html` (numéro, rubrique, date, temps de lecture) et le `Vol./No.` de l'entête.

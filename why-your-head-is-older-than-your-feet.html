@@ -3,51 +3,262 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Head Is Older Than Your Feet — ANTARES</title>
-<meta name="description" content="Gravity makes clocks run slower. The effect is measurable across 33 centimetres — inside your own body. Over a lifetime, your head has lived about half a microsecond longer than your feet.">
-<meta property="og:title" content="Your Head Is Older Than Your Feet">
-<meta property="og:description" content="Gravity makes time run slower at your feet. It is measured, not theorised — and it happens inside your body.">
-<meta property="og:type" content="article">
+<title>Your Head Is Older Than Your Feet — Antares</title>
+<meta name="description" content="General relativity is usually described as something that happens to neutron stars, black holes and GPS satellites. It also happens inside your body, right now, at the scale of a h">
+<meta name="theme-color" content="#05060A">
+<meta property="og:title" content="Your Head Is Older Than Your Feet — Antares">
+<meta property="og:description" content="General relativity is usually described as something that happens to neutron stars, black holes and GPS satellites. It also happens inside your body, right now, at the scale of a h">
+<meta property="og:type" content="website">
 <link rel="icon" href="assets/logo_mark.svg">
-<link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05060A; --bg-2:#0A0C11; --panel:#0D1016;
+  --paper:#F4EFE3; --paper-2:#DED8CA; --dim:#A29C8E; --dim-2:#6E6A61;
+  --gold:#C8A24A; --gold-2:#E4C77E; --rust:#C1440E;
+  --line:rgba(244,239,227,.13); --line-2:rgba(244,239,227,.26);
+  --serif:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --text:"Source Serif 4","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,"Courier New",monospace;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --wrap:1180px; --gut:clamp(18px,4.2vw,44px);
+  --step:clamp(1.02rem,1.05vw,1.12rem);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.001s!important;transition-duration:.001s!important}}
+body{
+  margin:0;background:var(--bg);color:var(--paper);
+  font-family:var(--text);font-size:var(--step);line-height:1.66;
+  font-optical-sizing:auto;text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%;height:auto;display:block}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+::selection{background:rgba(200,162,74,.28)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.dim{color:var(--dim)}
+.gold{color:var(--gold)}
+.rule{height:1px;background:var(--line);border:0;margin:0}
 
-<header class="site">
-  <div class="bar">
-    <a class="brand" href="index.html"><img src="assets/logo_mark.svg" alt=""><span>Antares</span></a>
-        <nav>
-      <a href="index.html#explained">Explained</a>
-      <a href="index.html#monographs">Monographs</a>
-      <a href="about.html">About</a>
+/* ---------------- bandeau de progression ---------------- */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:90;
+  box-shadow:0 0 12px rgba(200,162,74,.6)}
+
+/* ---------------- en-tete ---------------- */
+.top{position:sticky;top:0;z-index:80;background:rgba(5,6,10,.86);
+  backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:clamp(14px,3vw,40px);
+  max-width:var(--wrap);margin:0 auto;padding:14px var(--gut)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);
+  font-size:1.06rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600}
+.brand svg{width:22px;height:22px;flex:0 0 22px}
+.top nav{margin-left:auto;display:flex;gap:clamp(12px,2.4vw,28px);align-items:center}
+.top nav a{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--dim);padding:6px 0;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
+.top nav a:hover,.top nav a[aria-current]{color:var(--paper);border-color:var(--gold)}
+@media(max-width:560px){.top nav a.hide-s{display:none}}
+
+/* ---------------- hero ---------------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(120% 80% at 12% 0%,rgba(193,68,14,.20),transparent 58%),
+    radial-gradient(90% 70% at 86% 8%,rgba(200,162,74,.14),transparent 62%),
+    radial-gradient(140% 120% at 50% 120%,rgba(30,42,70,.5),transparent 70%),
+    var(--bg)}
+.hero .sky{position:absolute;inset:0;opacity:.55;pointer-events:none}
+.hero-in{position:relative;max-width:var(--wrap);margin:0 auto;
+  padding:clamp(48px,9vw,104px) var(--gut) clamp(40px,7vw,84px)}
+.edition{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;
+  color:var(--dim);margin-bottom:clamp(20px,4vw,34px)}
+.edition b{color:var(--gold);font-weight:500}
+h1.display{font-family:var(--serif);font-weight:600;
+  font-size:clamp(2.35rem,7.2vw,5.1rem);line-height:.99;letter-spacing:-.021em;
+  margin:0 0 22px;max-width:19ch;text-wrap:balance}
+.lede{font-size:clamp(1.06rem,2.1vw,1.34rem);line-height:1.55;color:var(--paper-2);
+  max-width:60ch;margin:0 0 30px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);
+  border:1px solid var(--line-2);border-radius:999px;padding:13px 22px;transition:.2s}
+.btn:hover{border-color:var(--gold);background:rgba(200,162,74,.08);transform:translateY(-1px)}
+.btn span{transition:transform .2s}
+.btn:hover span{transform:translateX(4px)}
+.herometa{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;color:var(--dim)}
+
+/* ---------------- sections ---------------- */
+section{padding:clamp(34px,6vw,64px) 0;border-bottom:1px solid var(--line)}
+.sechead{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(20px,3vw,34px)}
+.sechead h2{font-family:var(--mono);font-size:.74rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gold);margin:0;font-weight:500}
+.sechead .line{flex:1;height:1px;background:var(--line)}
+.sechead .count{color:var(--dim-2)}
+
+/* ---------------- index ---------------- */
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.idx li{border-bottom:1px solid var(--line)}
+.idx a{display:grid;grid-template-columns:56px 1fr auto;gap:clamp(14px,3vw,34px);
+  align-items:baseline;padding:clamp(18px,2.6vw,26px) 0;transition:padding .2s}
+.idx a:hover{padding-left:10px}
+.idx .no{font-family:var(--mono);font-size:.74rem;color:var(--dim-2);letter-spacing:.1em}
+.idx a:hover .no{color:var(--gold)}
+.idx h3{font-family:var(--serif);font-weight:600;font-size:clamp(1.16rem,2.6vw,1.62rem);
+  line-height:1.16;margin:0 0 7px;letter-spacing:-.01em}
+.idx p{margin:0;color:var(--dim);max-width:62ch;font-size:.96em}
+.idx .side{text-align:right;white-space:nowrap;color:var(--dim)}
+.idx .side .k{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.idx .side .d{font-family:var(--mono);font-size:.7rem}
+.idx .soon{opacity:.62}
+.row-soon{display:grid;grid-template-columns:56px 1fr auto;gap:clamp(14px,3vw,34px);
+  align-items:baseline;padding:clamp(18px,2.6vw,26px) 0}
+@media(max-width:720px){.row-soon{grid-template-columns:34px 1fr}
+  .row-soon .side{grid-column:1/-1;display:flex;gap:14px;margin-top:10px}
+  .row-soon .side .k{margin:0}}
+.idx .soon .k{color:var(--dim)}
+@media(max-width:720px){
+  .idx a{grid-template-columns:34px 1fr;gap:12px}
+  .idx .side{grid-column:1/-1;display:flex;gap:14px;text-align:left;margin-top:10px}
+  .idx .side .k{margin:0}
+}
+
+/* ---------------- methode ---------------- */
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,42px)}
+.method div{padding-top:16px;border-top:2px solid var(--gold)}
+.method h3{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 10px;font-weight:500}
+.method p{margin:0;color:var(--dim);font-size:.94em}
+@media(max-width:820px){.method{grid-template-columns:1fr}}
+
+/* ---------------- article ---------------- */
+.art-head{border-bottom:1px solid var(--line);
+  background:radial-gradient(90% 90% at 78% -10%,rgba(193,68,14,.16),transparent 60%),var(--bg)}
+.art-head-in{max-width:var(--wrap);margin:0 auto;padding:clamp(38px,7vw,76px) var(--gut) clamp(26px,4vw,44px)}
+.kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px}
+.kicker i{font-style:normal;color:var(--dim-2)}
+h1.art{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,6vw,4.15rem);
+  line-height:1.01;letter-spacing:-.021em;margin:0 0 22px;max-width:22ch;text-wrap:balance}
+.dek{font-size:clamp(1.04rem,2vw,1.3rem);line-height:1.52;color:var(--paper-2);max-width:62ch;margin:0}
+.byline{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:26px;padding-top:18px;
+  border-top:1px solid var(--line);color:var(--dim)}
+.byline b{color:var(--paper);font-weight:400}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 258px;gap:clamp(26px,5vw,64px);
+  max-width:var(--wrap);margin:0 auto;padding:clamp(32px,5vw,60px) var(--gut) clamp(40px,6vw,80px)}
+.prose{min-width:0;max-width:70ch}
+.prose>*+*{margin-top:1.15em}
+.prose p+p{margin-top:1.05em}
+.prose>p:first-of-type::first-letter{
+  font-family:var(--serif);float:left;font-size:3.4em;line-height:.8;
+  padding:0;margin:.02em -.10em 0 -.02em;color:var(--gold);font-weight:600}
+.prose h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.34rem,2.7vw,1.74rem);
+  line-height:1.2;letter-spacing:-.012em;margin:2.2em 0 0;padding-top:.7em;
+  border-top:1px solid var(--line);counter-increment:secs}
+.prose h2::before{content:counter(secs,decimal-leading-zero);
+  display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;
+  color:var(--gold);margin-bottom:.7em}
+.prose{counter-reset:secs}
+.prose blockquote{margin:1.8em 0;padding:18px 22px;background:var(--panel);
+  border-left:2px solid var(--gold);font-family:var(--mono);font-size:.86rem;
+  line-height:1.7;color:var(--gold-2);overflow-x:auto;white-space:pre-wrap}
+.prose .pull{margin:2.2em 0;padding-top:20px;border-top:2px solid var(--gold);
+  font-family:var(--serif);font-size:clamp(1.22rem,2.7vw,1.6rem);line-height:1.34;
+  letter-spacing:-.01em;color:var(--paper)}
+.tw{overflow-x:auto;margin:1.9em 0;-webkit-overflow-scrolling:touch}
+.prose table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}
+.prose thead th{font-family:var(--mono);font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--gold);text-align:left;font-weight:500;padding:0 14px 10px 0;
+  border-bottom:1px solid var(--line-2)}
+.prose tbody td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);color:var(--paper-2)}
+.prose tbody tr:last-child td{border-bottom:0}
+.prose td.num,.prose th.num{font-family:var(--mono);font-size:.82rem;white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.prose sup{font-size:.7em}
+.notes{margin-top:2.4em;padding:22px clamp(16px,3vw,26px);background:var(--panel);
+  border:1px solid var(--line);border-left:2px solid var(--gold)}
+.notes ol{margin:0;padding-left:1.35em}
+.notes li{margin:.55em 0;color:var(--paper-2);font-size:.93em}
+.notes li::marker{font-family:var(--mono);color:var(--gold);font-size:.85em}
+
+/* colonne de marge */
+.rail{position:sticky;top:84px;align-self:start;display:grid;gap:26px}
+.rail h4{font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 10px;font-weight:500}
+.rail p,.rail li{font-size:.84rem;line-height:1.5;color:var(--dim);margin:0}
+.rail ul{margin:0;padding-left:1.05em}
+.rail .toc{list-style:none;padding:0;margin:0}
+.rail .toc li{margin:0 0 7px}
+.rail .toc a{color:var(--dim);border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+.rail .toc a:hover{color:var(--gold-2);border-color:var(--gold)}
+.rail .box{padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:940px){
+  .layout{grid-template-columns:1fr}
+  .rail{position:static;order:2;grid-template-columns:1fr 1fr;gap:22px}
+}
+@media(max-width:560px){.rail{grid-template-columns:1fr}}
+
+/* ---------------- suite / precedent ---------------- */
+.more{border-top:1px solid var(--line);background:var(--bg-2)}
+.more-in{max-width:var(--wrap);margin:0 auto;padding:clamp(28px,4vw,44px) var(--gut)}
+.more h2{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 16px;font-weight:500}
+
+/* ---------------- pied ---------------- */
+footer.site{border-top:1px solid var(--line);background:var(--bg-2)}
+.foot-in{max-width:var(--wrap);margin:0 auto;padding:clamp(34px,5vw,54px) var(--gut);
+  display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(20px,4vw,44px)}
+footer.site h5{font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 12px;font-weight:500}
+footer.site a{color:var(--paper-2);border-bottom:1px solid transparent}
+footer.site a:hover{border-color:var(--gold);color:var(--paper)}
+footer.site p,footer.site li{font-size:.86rem;color:var(--dim);margin:0 0 8px;line-height:1.55}
+footer.site ul{list-style:none;padding:0;margin:0}
+.colophon{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut) 34px;
+  display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--dim-2);border-top:1px solid var(--line);
+  padding-top:18px}
+@media(max-width:760px){.foot-in{grid-template-columns:1fr}}
+@media print{
+  .top,#prog,.rail,footer.site,.more{display:none}
+  body{background:#fff;color:#111}.prose{max-width:none}
+}
+</style>
+</head>
+<body class="">
+<div id="prog"></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#C8A24A" stroke-width="2"/><ellipse cx="20" cy="20" rx="10" ry="18" fill="none" stroke="#C8A24A" stroke-width="1.2" opacity=".75"/><ellipse cx="20" cy="20" rx="17" ry="6.4" fill="none" stroke="#C8A24A" stroke-width="1" opacity=".55"/><circle cx="20" cy="20" r="3.6" fill="#E2764A"/></svg><span>Antares</span></a>
+    <nav>
+      <a href="index.html#index" aria-current="page">Index</a>
+      <a href="index.html#method" class="hide-s">Method</a>
+      <a href="about.html" >About</a>
     </nav>
   </div>
 </header>
-
-<article class="post">
-  <div class="head">
-    <div class="kicker">Explained 02 · Relativity</div>
-    <h1>Your Head Is Older Than Your Feet</h1>
-    <p class="dek">
-      General relativity is usually described as something that happens to neutron stars,
-      black holes and GPS satellites. It also happens inside your body, right now, at the
-      scale of a human being — and it has been measured, not merely calculated.
-    </p>
-    <div class="byline">
-      <span>By the ANTARES editorial desk</span>
-      <span>26 November 2026</span>
-      <span>9 min read</span>
-    </div>
+<main>
+<div class="art-head"><div class="art-head-in">
+  <div class="kicker">Explained 02 <i>·</i> Relativity<i> ·</i> 26 November 2026</div>
+  <h1 class="art">Your Head Is Older Than Your Feet</h1>
+  <p class="dek">General relativity is usually described as something that happens to neutron stars, black holes and GPS satellites. It also happens inside your body, right now, at the scale of a human being — and it has been measured, not merely calculated.</p>
+  <div class="byline">
+    <span class="mono">By the Antares editorial desk</span>
+    <span class="mono">9 min read</span>
+    <span class="mono">Sources listed at the end</span>
   </div>
+</div></div>
 
-  <p class="lead">
+<div class="layout">
+  <article class="prose">
+<p class="lead">
     Stand still. Your head is a little further from the centre of the Earth than your feet.
     In a gravitational field, clocks deeper in the field run slower. Therefore the clock in
     your head runs faster than the clock in your feet — and over a lifetime, that difference
     is not zero. It is about half a microsecond.
   </p>
-
-  <p>
+<p>
     It is a strange sentence to write in a magazine that insists on evidence, so let us be
     precise about what is being claimed. Not that your scalp biologically ages faster.
     Not that you could feel anything. The claim is narrower and much harder to argue with:
@@ -55,51 +266,42 @@
     your feet by roughly 5&times;10<sup>-7</sup> seconds over eighty years.</strong> Your head
     has existed, as a piece of spacetime, for half a microsecond longer than your feet.
   </p>
-
-  <h2>It is not a metaphor — it is a laboratory result</h2>
-
-  <p>
+<h2 id="it-is-not-a-metaphor-it-is-a-laboratory-">It is not a metaphor — it is a laboratory result</h2>
+<p>
     In 2010, a team at the National Institute of Standards and Technology in Boulder took two
     aluminium-ion optical clocks, physically linked them with a fibre, and raised one of them
     by <strong>33 centimetres</strong>. The upper clock ticked faster. The measured fractional
     frequency shift was about 4&times;10<sup>-17</sup> — the gravitational redshift predicted
     by general relativity for that height difference.
   </p>
-
-  <p>
+<p>
     Thirty-three centimetres. A ruler. A step. The experiment was not a probe of exotic
     physics; it was a demonstration that the geometry of spacetime is measurable at human
     scale, in a laboratory, on a Tuesday afternoon. Subsequent clock comparisons have pushed
     the resolution below a millimetre of height.
   </p>
-
-  <p>
+<p>
     This is the detail that makes the claim uncomfortable. Relativity is normally filed under
     <em>things that happen elsewhere</em>: near a black hole, at 99.99% of light speed, at the
     beginning of the universe. It is rarely filed under <em>your own skeleton</em>. It should
     be. The equations do not have a scale at which they switch off and become polite.
   </p>
-
-  <h2>Where the number comes from</h2>
-
-  <p>
+<h2 id="where-the-number-comes-from">Where the number comes from</h2>
+<p>
     In a weak gravitational field the fractional difference in the rate of time between two
     heights separated by <em>h</em> is:
   </p>
-
-  <blockquote>
+<blockquote>
     &Delta;t / t = g &middot; h / c&sup2;
   </blockquote>
-
-  <p>
+<p>
     With <em>g</em> = 9.81 m/s&sup2;, <em>h</em> = 1.8 m and <em>c</em> = 2.998&times;10<sup>8</sup>
     m/s, this gives 1.96&times;10<sup>-16</sup> — one part in five thousand trillion. Multiply
     by 80 years of standing still (2.52&times;10<sup>9</sup> seconds) and you get
     <strong>4.9&times;10<sup>-7</sup> seconds</strong>. Half a microsecond, accumulated across
     an entire life, between the top of your head and the soles of your feet.
   </p>
-
-  <table>
+<div class="tw"><table>
     <thead>
       <tr><th>Where</th><th>Height or speed</th><th style="text-align:right">Rate difference</th><th style="text-align:right">Accumulated</th></tr>
     </thead>
@@ -110,31 +312,26 @@
       <tr><td>GPS satellite, orbital motion</td><td>3.87 km/s</td><td class="num">&minus;8.3&times;10<sup>-11</sup></td><td class="num">&minus;7.2 &micro;s / day</td></tr>
       <tr><td>Net, GPS clock</td><td>—</td><td class="num">—</td><td class="num">+38.7 &micro;s / day</td></tr>
     </tbody>
-  </table>
-
-  <p>
+  </table></div>
+<p>
     The GPS rows are the same physics at engineering scale, which is why your phone knows where
     it is. Relativistic corrections of 38 microseconds per day, uncorrected, would drift a
     position fix by about ten kilometres in a single day. The system does not work because
     relativity is true in an abstract sense; it works because the satellites' clocks are reset
     for it constantly.
   </p>
-
-  <h2>What it does not mean</h2>
-
-  <p>
+<h2 id="what-it-does-not-mean">What it does not mean</h2>
+<p>
     Three corrections, because this is the point where popular accounts usually go wrong.
   </p>
-
-  <p>
+<p>
     <strong>First, it is not a biological effect.</strong> Your neurons do not fire faster in
     your skull. The claim is about the time coordinate along two worldlines, not about
     metabolism. If you could freeze a perfect clock at your head and another at your feet,
     stood still for eighty years and compared them, the head clock would be ahead. Your body
     is not a clock, and its chemistry runs on its own local time anyway.
   </p>
-
-  <p>
+<p>
     <strong>Second, motion counts too, and it can dominate.</strong> A clock in motion runs
     slow, and walking across a room introduces a special-relativistic term. At 1 m/s, the
     kinematic shift is &minus;5.6&times;10<sup>-18</sup> — smaller than the 1.96&times;10<sup>-16</sup>
@@ -144,39 +341,32 @@
     direction. The "head is older" statement is exact only for a body at rest in the
     Earth's frame.
   </p>
-
-  <p>
+<p>
     <strong>Third, "older" is not a global fact.</strong> Proper time is a property of a path,
     not of the universe. Two people who separate and rejoin will not, in general, agree on how
     much time passed for each other; the one who accelerated comes back younger. This is not
     a paradox and not a trick of measurement — it is what the geometry of spacetime does.
   </p>
-
-  <h2>The astronaut who came back younger</h2>
-
-  <p>
+<h2 id="the-astronaut-who-came-back-younger">The astronaut who came back younger</h2>
+<p>
     Sergei Krikalev spent 803 days in orbit across six flights. Two effects act on him, and
     they point in opposite directions: the space station's speed (7.66 km/s) makes his clock
     run slow, while its altitude (about 400 km) makes it run fast. The speed term wins. Over
     803 days the net difference is of order <strong>20 milliseconds</strong> — he returned
     having aged measurably less than everyone who stayed on the ground.
   </p>
-
-  <p>
+<p>
     Twenty milliseconds is not a philosophical curiosity. It was, for a long time, the largest
     known displacement between two human beings' personal clocks. It is also the answer to a
     question people ask sincerely: <em>has anyone actually experienced time dilation?</em>
     Yes — every astronaut, quantified to the millisecond.
   </p>
-
-  <div class="pull">
+<div class="pull">
     There is no universal clock that your life is being measured against. There is only the
     one you carry, and it ticks at a rate set by where you stand.
   </div>
-
-  <h2>What changes if you take it seriously</h2>
-
-  <p>
+<h2 id="what-changes-if-you-take-it-seriously">What changes if you take it seriously</h2>
+<p>
     The reason this is worth more than a fun fact is the sentence it deletes. Most of us carry
     an unexamined assumption that the universe has a "now" — that somewhere there is a master
     clock, and everything is either happening simultaneously with us or not. General and
@@ -185,21 +375,18 @@
     genuinely disagree about whether two distant events happened at the same time, and there
     is no experiment that can declare one of them right.
   </p>
-
-  <p>
+<p>
     Your head being half a microsecond ahead of your feet is the smallest, most domestic
     version of that fact. It does not require a black hole, a starship, or a thought
     experiment with a train. It requires a ruler, a clock good enough to see one part in
     5&times;10<sup>15</sup>, and a floor to stand on — and those clocks have existed since 2010.
   </p>
-
-  <p>
+<p>
     The universe, it turns out, does not keep one time. It keeps as many as there are paths
     through it, and every object carries its own count.
   </p>
-
-  <h2>Sources</h2>
-  <div class="notes">
+<h2>Sources</h2>
+<div class="notes">
     <ol>
       <li>Clock comparison over 33 cm: C. W. Chou, D. B. Hume, T. Rosenband, D. J. Wineland,
         <em>Optical Clocks and Relativity</em>, Science <strong>329</strong>, 1630 (2010).
@@ -223,34 +410,78 @@
       article it affects.
     </p>
   </div>
-</article>
-
-<div class="rule"></div>
-<section>
-  <div class="sechead">Previously</div>
-  <div class="grid">
-    <article class="card card--ex">
-      <a href="article-the-missing-periods.html">
-        <div class="tag"><span class="dot"></span>Explained 01 · Variable stars</div>
-        <h3>Half the Stars Have No Period</h3>
-        <p>10,305,141 stars are catalogued as variable. For 5,470,795 of them, nobody has measured the cycle.</p>
-        <div class="meta">25 Nov 2026 · 14 min</div>
-      </a>
-    </article>
+  </article>
+<aside class="rail">
+  <div class="box"><h4>Contents</h4><ul class="toc"><li><a href="#it-is-not-a-metaphor-it-is-a-laboratory-">It is not a metaphor — it is a laboratory result</a></li><li><a href="#where-the-number-comes-from">Where the number comes from</a></li><li><a href="#what-it-does-not-mean">What it does not mean</a></li><li><a href="#the-astronaut-who-came-back-younger">The astronaut who came back younger</a></li><li><a href="#what-changes-if-you-take-it-seriously">What changes if you take it seriously</a></li></ul></div>
+  <div class="box">
+    <h4>In this piece</h4>
+    <p>9 min read · Every figure traceable to a paper or a public archive. The queries we ran are
+       reproduced in the text so they can be re-run.</p>
   </div>
-</section>
+  <div class="box">
+    <h4>How to cite</h4>
+    <p>Antares, <em>Explained</em>. Cite the primary source given at the end of the piece, not
+       this page.</p>
+  </div>
+  <div class="box">
+    <h4>Corrections</h4>
+    <p>Spotted an error? Write to <a class="gold" href="mailto:antares151226@gmail.com">antares151226@gmail.com</a>.
+       Corrections are published in the piece they affect.</p>
+  </div>
+</aside>
+</div>
 
-<footer>
-  <div class="foot">
-    <a class="brand" href="index.html"><img src="assets/logo_mark.svg" alt=""><span>Antares</span></a>
-        <nav>
-      <a href="index.html#explained">Explained</a>
-      <a href="index.html#monographs">Monographs</a>
-      <a href="about.html">About</a>
-    </nav>
-    <p>ANTARES — A journal of astronomy · Independent · ISSN pending</p>
+<div class="more"><div class="more-in">
+  <h2>Elsewhere in this issue</h2>
+  <ul class="idx" style="border-top:0">
+    <li><a href="article-the-missing-periods.html">
+      <div class="no">01</div>
+      <div><h3>Half the Stars Have No Period</h3><p>Explained 01 — read the other piece in this issue.</p></div>
+      <div class="side"><span class="k">Variable stars</span><span class="d">25 November 2026</span></div>
+    </a></li>
+  </ul>
+</div></div>
+</main>
+<footer class="site">
+  <div class="foot-in">
+    <div>
+      <h5>Antares — a journal of astronomy</h5>
+      <p>One measurement a day that overturns something we assumed. Every figure carries its
+         source; every query can be re-run.</p>
+      <p class="mono" style="margin-top:14px;color:var(--dim-2)">Independent · ISSN pending</p>
+    </div>
+    <div>
+      <h5>Sections</h5>
+      <ul>
+        <li><a href="index.html#index">Index of pieces</a></li>
+        <li><a href="about.html">About &amp; method</a></li>
+        <li><a href="about.html#corrections">Corrections</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="mailto:antares151226@gmail.com">antares151226@gmail.com</a></li>
+        <li><a href="https://antares1512.github.io/antares/">antares1512.github.io/antares</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="colophon">
+    <span class="mono">© 2026 Antares</span>
+    <span class="mono">Set in Fraunces, Source Serif 4 &amp; IBM Plex Mono</span>
+    <span class="mono">Built as flat HTML · no trackers · no cookies</span>
   </div>
 </footer>
-
+<script>
+(function(){
+  var b=document.getElementById('prog');
+  function up(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var p=max>0?h.scrollTop/max:0;
+    b.style.width=(p*100).toFixed(2)+'%';
+  }
+  addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();
+})();
+</script>
 </body>
 </html>

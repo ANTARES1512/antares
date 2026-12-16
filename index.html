@@ -4,108 +4,332 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ANTARES — A journal of astronomy</title>
-<meta name="description" content="ANTARES is a journal of astronomy. Explained: one measurement a day that overturns something we assumed. Monographs: long investigations into the data itself.">
+<meta name="description" content="ANTARES is a journal of astronomy. Explained: one measurement a day that overturns something we assumed.">
+<meta name="theme-color" content="#05060A">
 <meta property="og:title" content="ANTARES — A journal of astronomy">
-<meta property="og:description" content="One idea, one measurement, once a day.">
+<meta property="og:description" content="ANTARES is a journal of astronomy. Explained: one measurement a day that overturns something we assumed.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo_mark.svg">
-<link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05060A; --bg-2:#0A0C11; --panel:#0D1016;
+  --paper:#F4EFE3; --paper-2:#DED8CA; --dim:#A29C8E; --dim-2:#6E6A61;
+  --gold:#C8A24A; --gold-2:#E4C77E; --rust:#C1440E;
+  --line:rgba(244,239,227,.13); --line-2:rgba(244,239,227,.26);
+  --serif:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --text:"Source Serif 4","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,"Courier New",monospace;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --wrap:1180px; --gut:clamp(18px,4.2vw,44px);
+  --step:clamp(1.02rem,1.05vw,1.12rem);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.001s!important;transition-duration:.001s!important}}
+body{
+  margin:0;background:var(--bg);color:var(--paper);
+  font-family:var(--text);font-size:var(--step);line-height:1.66;
+  font-optical-sizing:auto;text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%;height:auto;display:block}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+::selection{background:rgba(200,162,74,.28)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.dim{color:var(--dim)}
+.gold{color:var(--gold)}
+.rule{height:1px;background:var(--line);border:0;margin:0}
 
-<header class="site">
-  <div class="bar">
-    <a class="brand" href="index.html"><img src="assets/logo_mark.svg" alt=""><span>Antares</span></a>
+/* ---------------- bandeau de progression ---------------- */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:90;
+  box-shadow:0 0 12px rgba(200,162,74,.6)}
+
+/* ---------------- en-tete ---------------- */
+.top{position:sticky;top:0;z-index:80;background:rgba(5,6,10,.86);
+  backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:clamp(14px,3vw,40px);
+  max-width:var(--wrap);margin:0 auto;padding:14px var(--gut)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);
+  font-size:1.06rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600}
+.brand svg{width:22px;height:22px;flex:0 0 22px}
+.top nav{margin-left:auto;display:flex;gap:clamp(12px,2.4vw,28px);align-items:center}
+.top nav a{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--dim);padding:6px 0;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
+.top nav a:hover,.top nav a[aria-current]{color:var(--paper);border-color:var(--gold)}
+@media(max-width:560px){.top nav a.hide-s{display:none}}
+
+/* ---------------- hero ---------------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(120% 80% at 12% 0%,rgba(193,68,14,.20),transparent 58%),
+    radial-gradient(90% 70% at 86% 8%,rgba(200,162,74,.14),transparent 62%),
+    radial-gradient(140% 120% at 50% 120%,rgba(30,42,70,.5),transparent 70%),
+    var(--bg)}
+.hero .sky{position:absolute;inset:0;opacity:.55;pointer-events:none}
+.hero-in{position:relative;max-width:var(--wrap);margin:0 auto;
+  padding:clamp(48px,9vw,104px) var(--gut) clamp(40px,7vw,84px)}
+.edition{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;
+  color:var(--dim);margin-bottom:clamp(20px,4vw,34px)}
+.edition b{color:var(--gold);font-weight:500}
+h1.display{font-family:var(--serif);font-weight:600;
+  font-size:clamp(2.35rem,7.2vw,5.1rem);line-height:.99;letter-spacing:-.021em;
+  margin:0 0 22px;max-width:19ch;text-wrap:balance}
+.lede{font-size:clamp(1.06rem,2.1vw,1.34rem);line-height:1.55;color:var(--paper-2);
+  max-width:60ch;margin:0 0 30px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);
+  border:1px solid var(--line-2);border-radius:999px;padding:13px 22px;transition:.2s}
+.btn:hover{border-color:var(--gold);background:rgba(200,162,74,.08);transform:translateY(-1px)}
+.btn span{transition:transform .2s}
+.btn:hover span{transform:translateX(4px)}
+.herometa{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;color:var(--dim)}
+
+/* ---------------- sections ---------------- */
+section{padding:clamp(34px,6vw,64px) 0;border-bottom:1px solid var(--line)}
+.sechead{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(20px,3vw,34px)}
+.sechead h2{font-family:var(--mono);font-size:.74rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gold);margin:0;font-weight:500}
+.sechead .line{flex:1;height:1px;background:var(--line)}
+.sechead .count{color:var(--dim-2)}
+
+/* ---------------- index ---------------- */
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.idx li{border-bottom:1px solid var(--line)}
+.idx a{display:grid;grid-template-columns:56px 1fr auto;gap:clamp(14px,3vw,34px);
+  align-items:baseline;padding:clamp(18px,2.6vw,26px) 0;transition:padding .2s}
+.idx a:hover{padding-left:10px}
+.idx .no{font-family:var(--mono);font-size:.74rem;color:var(--dim-2);letter-spacing:.1em}
+.idx a:hover .no{color:var(--gold)}
+.idx h3{font-family:var(--serif);font-weight:600;font-size:clamp(1.16rem,2.6vw,1.62rem);
+  line-height:1.16;margin:0 0 7px;letter-spacing:-.01em}
+.idx p{margin:0;color:var(--dim);max-width:62ch;font-size:.96em}
+.idx .side{text-align:right;white-space:nowrap;color:var(--dim)}
+.idx .side .k{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.idx .side .d{font-family:var(--mono);font-size:.7rem}
+.idx .soon{opacity:.62}
+.row-soon{display:grid;grid-template-columns:56px 1fr auto;gap:clamp(14px,3vw,34px);
+  align-items:baseline;padding:clamp(18px,2.6vw,26px) 0}
+@media(max-width:720px){.row-soon{grid-template-columns:34px 1fr}
+  .row-soon .side{grid-column:1/-1;display:flex;gap:14px;margin-top:10px}
+  .row-soon .side .k{margin:0}}
+.idx .soon .k{color:var(--dim)}
+@media(max-width:720px){
+  .idx a{grid-template-columns:34px 1fr;gap:12px}
+  .idx .side{grid-column:1/-1;display:flex;gap:14px;text-align:left;margin-top:10px}
+  .idx .side .k{margin:0}
+}
+
+/* ---------------- methode ---------------- */
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,42px)}
+.method div{padding-top:16px;border-top:2px solid var(--gold)}
+.method h3{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 10px;font-weight:500}
+.method p{margin:0;color:var(--dim);font-size:.94em}
+@media(max-width:820px){.method{grid-template-columns:1fr}}
+
+/* ---------------- article ---------------- */
+.art-head{border-bottom:1px solid var(--line);
+  background:radial-gradient(90% 90% at 78% -10%,rgba(193,68,14,.16),transparent 60%),var(--bg)}
+.art-head-in{max-width:var(--wrap);margin:0 auto;padding:clamp(38px,7vw,76px) var(--gut) clamp(26px,4vw,44px)}
+.kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px}
+.kicker i{font-style:normal;color:var(--dim-2)}
+h1.art{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,6vw,4.15rem);
+  line-height:1.01;letter-spacing:-.021em;margin:0 0 22px;max-width:22ch;text-wrap:balance}
+.dek{font-size:clamp(1.04rem,2vw,1.3rem);line-height:1.52;color:var(--paper-2);max-width:62ch;margin:0}
+.byline{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:26px;padding-top:18px;
+  border-top:1px solid var(--line);color:var(--dim)}
+.byline b{color:var(--paper);font-weight:400}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 258px;gap:clamp(26px,5vw,64px);
+  max-width:var(--wrap);margin:0 auto;padding:clamp(32px,5vw,60px) var(--gut) clamp(40px,6vw,80px)}
+.prose{min-width:0;max-width:70ch}
+.prose>*+*{margin-top:1.15em}
+.prose p+p{margin-top:1.05em}
+.prose>p:first-of-type::first-letter{
+  font-family:var(--serif);float:left;font-size:3.4em;line-height:.8;
+  padding:0;margin:.02em -.10em 0 -.02em;color:var(--gold);font-weight:600}
+.prose h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.34rem,2.7vw,1.74rem);
+  line-height:1.2;letter-spacing:-.012em;margin:2.2em 0 0;padding-top:.7em;
+  border-top:1px solid var(--line);counter-increment:secs}
+.prose h2::before{content:counter(secs,decimal-leading-zero);
+  display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;
+  color:var(--gold);margin-bottom:.7em}
+.prose{counter-reset:secs}
+.prose blockquote{margin:1.8em 0;padding:18px 22px;background:var(--panel);
+  border-left:2px solid var(--gold);font-family:var(--mono);font-size:.86rem;
+  line-height:1.7;color:var(--gold-2);overflow-x:auto;white-space:pre-wrap}
+.prose .pull{margin:2.2em 0;padding-top:20px;border-top:2px solid var(--gold);
+  font-family:var(--serif);font-size:clamp(1.22rem,2.7vw,1.6rem);line-height:1.34;
+  letter-spacing:-.01em;color:var(--paper)}
+.tw{overflow-x:auto;margin:1.9em 0;-webkit-overflow-scrolling:touch}
+.prose table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}
+.prose thead th{font-family:var(--mono);font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--gold);text-align:left;font-weight:500;padding:0 14px 10px 0;
+  border-bottom:1px solid var(--line-2)}
+.prose tbody td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);color:var(--paper-2)}
+.prose tbody tr:last-child td{border-bottom:0}
+.prose td.num,.prose th.num{font-family:var(--mono);font-size:.82rem;white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.prose sup{font-size:.7em}
+.notes{margin-top:2.4em;padding:22px clamp(16px,3vw,26px);background:var(--panel);
+  border:1px solid var(--line);border-left:2px solid var(--gold)}
+.notes ol{margin:0;padding-left:1.35em}
+.notes li{margin:.55em 0;color:var(--paper-2);font-size:.93em}
+.notes li::marker{font-family:var(--mono);color:var(--gold);font-size:.85em}
+
+/* colonne de marge */
+.rail{position:sticky;top:84px;align-self:start;display:grid;gap:26px}
+.rail h4{font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 10px;font-weight:500}
+.rail p,.rail li{font-size:.84rem;line-height:1.5;color:var(--dim);margin:0}
+.rail ul{margin:0;padding-left:1.05em}
+.rail .toc{list-style:none;padding:0;margin:0}
+.rail .toc li{margin:0 0 7px}
+.rail .toc a{color:var(--dim);border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+.rail .toc a:hover{color:var(--gold-2);border-color:var(--gold)}
+.rail .box{padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:940px){
+  .layout{grid-template-columns:1fr}
+  .rail{position:static;order:2;grid-template-columns:1fr 1fr;gap:22px}
+}
+@media(max-width:560px){.rail{grid-template-columns:1fr}}
+
+/* ---------------- suite / precedent ---------------- */
+.more{border-top:1px solid var(--line);background:var(--bg-2)}
+.more-in{max-width:var(--wrap);margin:0 auto;padding:clamp(28px,4vw,44px) var(--gut)}
+.more h2{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 16px;font-weight:500}
+
+/* ---------------- pied ---------------- */
+footer.site{border-top:1px solid var(--line);background:var(--bg-2)}
+.foot-in{max-width:var(--wrap);margin:0 auto;padding:clamp(34px,5vw,54px) var(--gut);
+  display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(20px,4vw,44px)}
+footer.site h5{font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 12px;font-weight:500}
+footer.site a{color:var(--paper-2);border-bottom:1px solid transparent}
+footer.site a:hover{border-color:var(--gold);color:var(--paper)}
+footer.site p,footer.site li{font-size:.86rem;color:var(--dim);margin:0 0 8px;line-height:1.55}
+footer.site ul{list-style:none;padding:0;margin:0}
+.colophon{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut) 34px;
+  display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--dim-2);border-top:1px solid var(--line);
+  padding-top:18px}
+@media(max-width:760px){.foot-in{grid-template-columns:1fr}}
+@media print{
+  .top,#prog,.rail,footer.site,.more{display:none}
+  body{background:#fff;color:#111}.prose{max-width:none}
+}
+</style>
+</head>
+<body class="">
+<div id="prog"></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#C8A24A" stroke-width="2"/><ellipse cx="20" cy="20" rx="10" ry="18" fill="none" stroke="#C8A24A" stroke-width="1.2" opacity=".75"/><ellipse cx="20" cy="20" rx="17" ry="6.4" fill="none" stroke="#C8A24A" stroke-width="1" opacity=".55"/><circle cx="20" cy="20" r="3.6" fill="#E2764A"/></svg><span>Antares</span></a>
     <nav>
-      <a href="#explained" class="on">Explained</a>
-      <a href="#monographs">Monographs</a>
-      <a href="about.html">About</a>
+      <a href="index.html#index" aria-current="page">Index</a>
+      <a href="index.html#method" class="hide-s">Method</a>
+      <a href="about.html" >About</a>
     </nav>
   </div>
 </header>
-
-<!-- ===== DERNIER ARTICLE ===== -->
+<main>
 <div class="hero">
-  <div class="hero-bg" style="background-image:url('assets/hero.jpg')"></div>
-  <div class="hero-inner">
-    <div class="kicker">Explained 02 · Relativity · 26 Nov 2026</div>
+  <svg class="sky" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="388.6" cy="105.6" r="1.3" fill="#F4EFE3" opacity="0.21"/><circle cx="985.5" cy="65.9" r="1.0" fill="#F4EFE3" opacity="0.22"/><circle cx="608.9" cy="26.2" r="0.8" fill="#F4EFE3" opacity="0.46"/><circle cx="288.8" cy="385.7" r="0.5" fill="#F4EFE3" opacity="0.73"/><circle cx="148.6" cy="156.3" r="1.3" fill="#F4EFE3" opacity="0.57"/><circle cx="74.2" cy="409.9" r="0.5" fill="#F4EFE3" opacity="0.83"/><circle cx="55.9" cy="600.9" r="0.6" fill="#F4EFE3" opacity="0.46"/><circle cx="648.8" cy="399.6" r="1.0" fill="#F4EFE3" opacity="0.73"/><circle cx="216.9" cy="407.1" r="1.3" fill="#F4EFE3" opacity="0.31"/><circle cx="116.9" cy="498.5" r="1.0" fill="#F4EFE3" opacity="0.22"/><circle cx="247.2" cy="476.3" r="0.8" fill="#F4EFE3" opacity="0.70"/><circle cx="558.7" cy="646.4" r="0.6" fill="#F4EFE3" opacity="0.38"/><circle cx="953.3" cy="489.3" r="0.5" fill="#F4EFE3" opacity="0.23"/><circle cx="360.3" cy="346.6" r="0.6" fill="#F4EFE3" opacity="0.67"/><circle cx="345.5" cy="686.1" r="0.5" fill="#F4EFE3" opacity="0.52"/><circle cx="198.0" cy="239.4" r="0.8" fill="#F4EFE3" opacity="0.46"/><circle cx="1154.4" cy="54.3" r="1.0" fill="#F4EFE3" opacity="0.56"/><circle cx="1050.6" cy="219.6" r="1.3" fill="#F4EFE3" opacity="0.41"/><circle cx="596.0" cy="557.8" r="0.5" fill="#F4EFE3" opacity="0.74"/><circle cx="1133.6" cy="331.9" r="1.3" fill="#F4EFE3" opacity="0.22"/><circle cx="877.4" cy="216.7" r="1.0" fill="#F4EFE3" opacity="0.85"/><circle cx="986.3" cy="199.2" r="0.8" fill="#F4EFE3" opacity="0.77"/><circle cx="416.4" cy="658.5" r="0.6" fill="#F4EFE3" opacity="0.29"/><circle cx="140.5" cy="41.3" r="0.6" fill="#F4EFE3" opacity="0.27"/><circle cx="297.1" cy="273.7" r="0.8" fill="#F4EFE3" opacity="0.23"/><circle cx="539.0" cy="384.6" r="0.5" fill="#F4EFE3" opacity="0.73"/><circle cx="1036.8" cy="194.9" r="0.8" fill="#F4EFE3" opacity="0.84"/><circle cx="819.3" cy="266.3" r="0.5" fill="#F4EFE3" opacity="0.28"/><circle cx="211.5" cy="162.4" r="0.5" fill="#F4EFE3" opacity="0.19"/><circle cx="997.3" cy="127.6" r="0.6" fill="#F4EFE3" opacity="0.18"/><circle cx="502.7" cy="258.5" r="1.0" fill="#F4EFE3" opacity="0.39"/><circle cx="150.6" cy="601.4" r="1.0" fill="#F4EFE3" opacity="0.62"/><circle cx="887.7" cy="319.7" r="1.3" fill="#F4EFE3" opacity="0.71"/><circle cx="470.9" cy="279.3" r="0.5" fill="#F4EFE3" opacity="0.50"/><circle cx="480.5" cy="133.4" r="0.5" fill="#F4EFE3" opacity="0.48"/><circle cx="131.9" cy="420.5" r="0.5" fill="#F4EFE3" opacity="0.18"/><circle cx="181.5" cy="71.0" r="0.6" fill="#F4EFE3" opacity="0.59"/><circle cx="84.4" cy="145.6" r="0.8" fill="#F4EFE3" opacity="0.28"/><circle cx="302.7" cy="243.2" r="0.6" fill="#F4EFE3" opacity="0.50"/><circle cx="138.4" cy="341.6" r="0.8" fill="#F4EFE3" opacity="0.50"/><circle cx="374.2" cy="100.9" r="1.3" fill="#F4EFE3" opacity="0.41"/><circle cx="317.7" cy="580.2" r="0.5" fill="#F4EFE3" opacity="0.53"/><circle cx="246.3" cy="666.4" r="0.6" fill="#F4EFE3" opacity="0.28"/><circle cx="651.8" cy="18.9" r="1.0" fill="#F4EFE3" opacity="0.38"/><circle cx="771.5" cy="63.7" r="0.6" fill="#F4EFE3" opacity="0.53"/><circle cx="1089.9" cy="249.0" r="0.5" fill="#F4EFE3" opacity="0.54"/><circle cx="934.9" cy="230.8" r="0.5" fill="#F4EFE3" opacity="0.59"/><circle cx="946.1" cy="530.8" r="0.5" fill="#F4EFE3" opacity="0.72"/><circle cx="982.0" cy="517.9" r="0.5" fill="#F4EFE3" opacity="0.31"/><circle cx="591.3" cy="511.7" r="0.5" fill="#F4EFE3" opacity="0.71"/><circle cx="566.7" cy="135.6" r="1.0" fill="#F4EFE3" opacity="0.82"/><circle cx="536.7" cy="655.9" r="0.6" fill="#F4EFE3" opacity="0.82"/><circle cx="437.6" cy="154.3" r="0.5" fill="#F4EFE3" opacity="0.49"/><circle cx="405.3" cy="337.9" r="1.0" fill="#F4EFE3" opacity="0.74"/><circle cx="575.4" cy="457.1" r="1.3" fill="#F4EFE3" opacity="0.24"/><circle cx="792.7" cy="636.8" r="1.3" fill="#F4EFE3" opacity="0.68"/><circle cx="573.6" cy="125.0" r="1.3" fill="#F4EFE3" opacity="0.40"/><circle cx="961.0" cy="680.2" r="0.8" fill="#F4EFE3" opacity="0.49"/><circle cx="892.0" cy="59.4" r="0.5" fill="#F4EFE3" opacity="0.29"/><circle cx="152.4" cy="105.8" r="0.8" fill="#F4EFE3" opacity="0.72"/><circle cx="175.4" cy="578.6" r="0.8" fill="#F4EFE3" opacity="0.62"/><circle cx="420.5" cy="384.1" r="0.5" fill="#F4EFE3" opacity="0.19"/><circle cx="959.2" cy="508.5" r="0.5" fill="#F4EFE3" opacity="0.53"/><circle cx="1120.3" cy="303.7" r="0.5" fill="#F4EFE3" opacity="0.73"/><circle cx="253.3" cy="176.3" r="0.6" fill="#F4EFE3" opacity="0.52"/><circle cx="916.4" cy="228.2" r="1.0" fill="#F4EFE3" opacity="0.46"/><circle cx="157.3" cy="637.0" r="0.6" fill="#F4EFE3" opacity="0.78"/><circle cx="795.0" cy="570.5" r="1.0" fill="#F4EFE3" opacity="0.46"/><circle cx="1101.3" cy="351.2" r="1.0" fill="#F4EFE3" opacity="0.28"/><circle cx="612.7" cy="611.0" r="0.5" fill="#F4EFE3" opacity="0.59"/><circle cx="931.2" cy="104.9" r="0.5" fill="#F4EFE3" opacity="0.50"/><circle cx="870.2" cy="389.5" r="0.6" fill="#F4EFE3" opacity="0.64"/><circle cx="636.9" cy="337.7" r="0.5" fill="#F4EFE3" opacity="0.77"/><circle cx="68.2" cy="133.9" r="0.5" fill="#F4EFE3" opacity="0.70"/><circle cx="609.3" cy="393.2" r="0.5" fill="#F4EFE3" opacity="0.48"/><circle cx="735.0" cy="353.9" r="1.0" fill="#F4EFE3" opacity="0.31"/><circle cx="332.6" cy="355.7" r="0.8" fill="#F4EFE3" opacity="0.52"/><circle cx="297.2" cy="366.2" r="0.6" fill="#F4EFE3" opacity="0.80"/><circle cx="1071.3" cy="141.8" r="0.8" fill="#F4EFE3" opacity="0.27"/><circle cx="145.9" cy="309.5" r="0.5" fill="#F4EFE3" opacity="0.63"/><circle cx="514.0" cy="148.9" r="0.6" fill="#F4EFE3" opacity="0.71"/><circle cx="1076.4" cy="108.1" r="1.3" fill="#F4EFE3" opacity="0.61"/><circle cx="439.4" cy="177.2" r="0.5" fill="#F4EFE3" opacity="0.83"/><circle cx="263.5" cy="666.8" r="0.8" fill="#F4EFE3" opacity="0.77"/><circle cx="195.4" cy="467.5" r="0.5" fill="#F4EFE3" opacity="0.29"/><circle cx="517.8" cy="360.9" r="0.6" fill="#F4EFE3" opacity="0.46"/><circle cx="427.9" cy="64.5" r="0.6" fill="#F4EFE3" opacity="0.19"/><circle cx="664.9" cy="308.3" r="0.5" fill="#F4EFE3" opacity="0.44"/><circle cx="620.9" cy="206.8" r="0.5" fill="#F4EFE3" opacity="0.26"/><circle cx="1102.3" cy="160.0" r="0.5" fill="#F4EFE3" opacity="0.24"/><circle cx="326.3" cy="634.1" r="0.5" fill="#F4EFE3" opacity="0.36"/><circle cx="155.5" cy="295.6" r="1.3" fill="#F4EFE3" opacity="0.73"/><circle cx="310.3" cy="104.6" r="1.0" fill="#F4EFE3" opacity="0.56"/><circle cx="840.5" cy="62.6" r="0.5" fill="#F4EFE3" opacity="0.72"/><circle cx="220.0" cy="626.7" r="0.6" fill="#F4EFE3" opacity="0.81"/><circle cx="761.3" cy="561.1" r="0.5" fill="#F4EFE3" opacity="0.59"/><circle cx="266.9" cy="185.1" r="0.5" fill="#F4EFE3" opacity="0.48"/><circle cx="407.0" cy="387.1" r="0.6" fill="#F4EFE3" opacity="0.60"/><circle cx="51.8" cy="496.7" r="0.5" fill="#F4EFE3" opacity="0.83"/><circle cx="314.3" cy="126.8" r="0.6" fill="#F4EFE3" opacity="0.60"/><circle cx="637.3" cy="144.1" r="0.8" fill="#F4EFE3" opacity="0.52"/><circle cx="213.5" cy="242.9" r="0.5" fill="#F4EFE3" opacity="0.85"/><circle cx="44.3" cy="12.9" r="1.0" fill="#F4EFE3" opacity="0.55"/><circle cx="227.3" cy="332.3" r="0.8" fill="#F4EFE3" opacity="0.25"/><circle cx="982.7" cy="302.5" r="0.8" fill="#F4EFE3" opacity="0.55"/><circle cx="1066.5" cy="679.2" r="0.6" fill="#F4EFE3" opacity="0.64"/><circle cx="1178.9" cy="239.9" r="1.3" fill="#F4EFE3" opacity="0.67"/><circle cx="167.7" cy="692.6" r="0.5" fill="#F4EFE3" opacity="0.74"/><circle cx="17.1" cy="437.8" r="0.6" fill="#F4EFE3" opacity="0.47"/><circle cx="66.5" cy="465.7" r="0.8" fill="#F4EFE3" opacity="0.76"/><circle cx="804.7" cy="197.4" r="0.5" fill="#F4EFE3" opacity="0.64"/><circle cx="54.3" cy="129.7" r="0.6" fill="#F4EFE3" opacity="0.48"/><circle cx="315.9" cy="673.3" r="1.0" fill="#F4EFE3" opacity="0.40"/><circle cx="41.3" cy="617.7" r="0.5" fill="#F4EFE3" opacity="0.42"/><circle cx="1.3" cy="267.1" r="0.8" fill="#F4EFE3" opacity="0.37"/><circle cx="787.2" cy="173.7" r="0.5" fill="#F4EFE3" opacity="0.24"/><circle cx="980.5" cy="100.7" r="1.0" fill="#F4EFE3" opacity="0.21"/><circle cx="27.0" cy="213.0" r="0.5" fill="#F4EFE3" opacity="0.24"/><circle cx="1149.2" cy="597.3" r="0.5" fill="#F4EFE3" opacity="0.62"/><circle cx="859.2" cy="615.4" r="0.8" fill="#F4EFE3" opacity="0.69"/><circle cx="864.8" cy="345.9" r="0.6" fill="#F4EFE3" opacity="0.67"/><circle cx="771.9" cy="30.7" r="1.3" fill="#F4EFE3" opacity="0.78"/><circle cx="752.8" cy="513.7" r="1.0" fill="#F4EFE3" opacity="0.27"/><circle cx="628.5" cy="353.1" r="0.5" fill="#F4EFE3" opacity="0.73"/><circle cx="700.9" cy="625.0" r="1.3" fill="#F4EFE3" opacity="0.82"/><circle cx="771.5" cy="59.6" r="0.5" fill="#F4EFE3" opacity="0.27"/><circle cx="432.8" cy="73.4" r="0.8" fill="#F4EFE3" opacity="0.55"/><circle cx="753.3" cy="438.4" r="1.3" fill="#F4EFE3" opacity="0.34"/><circle cx="316.6" cy="319.9" r="0.5" fill="#F4EFE3" opacity="0.68"/><circle cx="603.6" cy="374.6" r="1.3" fill="#F4EFE3" opacity="0.53"/><circle cx="894.9" cy="331.7" r="1.8" fill="#E4C77E" opacity=".9"/><circle cx="971.1" cy="592.3" r="1.8" fill="#E4C77E" opacity=".9"/><circle cx="281.7" cy="529.5" r="1.8" fill="#E4C77E" opacity=".9"/><circle cx="276.9" cy="455.0" r="1.8" fill="#E4C77E" opacity=".9"/><circle cx="552.4" cy="591.9" r="1.8" fill="#E4C77E" opacity=".9"/><circle cx="92.1" cy="637.3" r="1.8" fill="#E4C77E" opacity=".9"/><circle cx="344.8" cy="32.7" r="1.8" fill="#E4C77E" opacity=".9"/></svg>
+  <div class="hero-in">
+    <div class="edition mono">Vol. 01 <b>·</b> No. 02 <b>·</b> 26 November 2026 <b>·</b> Explained daily</div>
     <h1 class="display">Your head is older than your feet.</h1>
-    <p class="standfirst">
-      Gravity makes clocks run slower the deeper you sit in it. Measured across 33 centimetres
-      of laboratory, and it runs through your own body: over eighty years, your head has lived
-      about half a microsecond longer than your feet.
-    </p>
-    <a class="btn" href="why-your-head-is-older-than-your-feet.html">Read the article</a>
+    <p class="lede">Gravity makes clocks run slower the deeper you sit in it. Measured across 33 centimetres
+      of laboratory — and it runs through your own body: over eighty years, your head has lived about
+      half a microsecond longer than your feet.</p>
+    <a class="btn" href="why-your-head-is-older-than-your-feet.html">Read Explained 02 <span>→</span></a>
+    <div class="herometa mono">
+      <span>Relativity</span><span>33 cm · 2010</span><span>9 min read</span>
+    </div>
   </div>
 </div>
 
-<!-- ===== EXPLAINED ===== -->
-<section id="explained">
-  <div class="sechead">Explained — one a day</div>
-
-  <div class="grid">
-
-    <!-- 26 nov 2026 — le plus récent en haut -->
-    <article class="card card--ex">
-      <a href="why-your-head-is-older-than-your-feet.html">
-        <div class="tag"><span class="dot"></span>Explained 02 · Relativity</div>
-        <h3>Your Head Is Older Than Your Feet</h3>
-        <p>
-          Gravity slows time at your feet by one part in five thousand trillion. Measured
-          across a 33-centimetre step, and happening inside your body every day of your life.
-        </p>
-        <div class="meta">26 Nov 2026 · 9 min</div>
-      </a>
-    </article>
-
-    <!-- 25 nov 2026 -->
-    <article class="card card--ex">
-      <a href="article-the-missing-periods.html">
-        <div class="tag"><span class="dot"></span>Explained 01 · Variable stars</div>
-        <h3>Half the Stars Have No Period</h3>
-        <p>
-          10,305,141 stars are catalogued as variable. For 5,470,795 of them nobody has
-          measured the cycle — and the gap falls exactly on the stars we need for dating.
-        </p>
-        <div class="meta">25 Nov 2026 · 14 min</div>
-      </a>
-    </article>
-
+<section id="index">
+  <div class="wrap">
+    <div class="sechead"><h2>Index of pieces</h2><span class="line"></span><span class="count mono">02 published</span></div>
+    <ul class="idx">
+      <li><a href="why-your-head-is-older-than-your-feet.html">
+  <div class="no">02</div>
+  <div><h3>Your Head Is Older Than Your Feet</h3><p>Gravity slows time at your feet by one part in five thousand trillion — measured across a 33-centimetre step, and happening inside your body every day.</p></div>
+  <div class="side"><span class="k">Relativity</span><span class="d">26 Nov 2026 · 9 min</span></div>
+</a></li><li><a href="article-the-missing-periods.html">
+  <div class="no">01</div>
+  <div><h3>Half the Stars Have No Period</h3><p>10,305,141 stars are catalogued as variable. For 5,470,795 of them, nobody has measured the cycle.</p></div>
+  <div class="side"><span class="k">Variable stars</span><span class="d">25 Nov 2026 · 14 min</span></div>
+</a></li><li class="soon"><div class="row-soon">
+  <div class="no">03</div>
+  <div><h3>Ten kilometres of error per day</h3>
+    <p>Your phone corrects 38.7 microseconds of relativity every day. Uncorrected, the fix drifts ten kilometres by morning.</p></div>
+  <div class="side"><span class="k">In preparation</span><span class="d">Navigation</span></div>
+</div></li>
+    </ul>
   </div>
 </section>
 
-<div class="rule"></div>
-
-<!-- ===== MONOGRAPHS ===== -->
-<section id="monographs">
-  <div class="sechead">Monographs — one a month</div>
-  <p class="soon">
-    Long investigations in which we query the archive ourselves and publish the query.
-    The first is in preparation.
-  </p>
+<section id="method">
+  <div class="wrap">
+    <div class="sechead"><h2>Method</h2><span class="line"></span></div>
+    <div class="method">
+      <div><h3>One measurement a day</h3><p>Not a summary, not a press release. Each Explained piece
+        starts from a number that was actually measured, and from what it costs to measure it.</p></div>
+      <div><h3>Sources attached</h3><p>Journal, volume and page for every figure. Where we query a public
+        archive ourselves, the query is printed so a reader can re-run it and get the same answer.</p></div>
+      <div><h3>Limits stated</h3><p>Instrument limits, calibration, statistical debt, and the difference
+        between a detection and a measurement — in the paragraph, not in a disclaimer at the bottom.</p></div>
+    </div>
+  </div>
 </section>
-
-<div class="rule"></div>
-
-<section id="subscribe">
-  <div class="sechead">Subscribe</div>
-  <p class="manifesto">
-    One piece a day, one monograph a month.
-    <br><a href="mailto:antares151226@gmail.com?subject=Subscribe">antares151226@gmail.com</a>
-  </p>
-</section>
-
-<footer>
-  <div class="foot">
-    <a class="brand" href="index.html"><img src="assets/logo_mark.svg" alt=""><span>Antares</span></a>
-    <nav>
-      <a href="#explained">Explained</a>
-      <a href="#monographs">Monographs</a>
-      <a href="about.html">About</a>
-    </nav>
-    <p>ANTARES — A journal of astronomy · Independent · ISSN pending</p>
+</main>
+<footer class="site">
+  <div class="foot-in">
+    <div>
+      <h5>Antares — a journal of astronomy</h5>
+      <p>One measurement a day that overturns something we assumed. Every figure carries its
+         source; every query can be re-run.</p>
+      <p class="mono" style="margin-top:14px;color:var(--dim-2)">Independent · ISSN pending</p>
+    </div>
+    <div>
+      <h5>Sections</h5>
+      <ul>
+        <li><a href="index.html#index">Index of pieces</a></li>
+        <li><a href="about.html">About &amp; method</a></li>
+        <li><a href="about.html#corrections">Corrections</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="mailto:antares151226@gmail.com">antares151226@gmail.com</a></li>
+        <li><a href="https://antares1512.github.io/antares/">antares1512.github.io/antares</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="colophon">
+    <span class="mono">© 2026 Antares</span>
+    <span class="mono">Set in Fraunces, Source Serif 4 &amp; IBM Plex Mono</span>
+    <span class="mono">Built as flat HTML · no trackers · no cookies</span>
   </div>
 </footer>
-
+<script>
+(function(){
+  var b=document.getElementById('prog');
+  function up(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var p=max>0?h.scrollTop/max:0;
+    b.style.width=(p*100).toFixed(2)+'%';
+  }
+  addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();
+})();
+</script>
 </body>
 </html>
