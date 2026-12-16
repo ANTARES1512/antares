@@ -9,6 +9,7 @@ Journal d'astronomie. Trois pages publiques + un article par explication.
 | `index.html` | accueil : hero (dernier article), index daté, méthode |
 | `why-your-head-is-older-than-your-feet.html` | Explained 02 — Relativity (26 nov 2026) |
 | `article-the-missing-periods.html` | Explained 01 — Variable stars (25 nov 2026) |
+| `ten-kilometres-of-error-per-day.html` | Explained 03 — Navigation (26 nov 2026) |
 | `about.html` | à propos, méthode, corrections |
 | `assets/style.css` | la charte, en copie (les pages embarquent la même CSS en ligne) |
 | `assets/logo_mark.svg`, `logo_full.svg`, `logo_profile.png`, `logo_wordmark.png` | identité |

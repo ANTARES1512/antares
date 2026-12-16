@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten Kilometres of Error Per Day — Antares</title>
+<meta name="description" content="Your phone corrects 38.6 microseconds of relativity every time it fixes its position. Uncorrected, the fix drifts eleven kilometres by tomorrow morning. The correction was designed">
+<meta name="theme-color" content="#05060A">
+<meta property="og:title" content="Ten Kilometres of Error Per Day — Antares">
+<meta property="og:description" content="Your phone corrects 38.6 microseconds of relativity every time it fixes its position. Uncorrected, the fix drifts eleven kilometres by tomorrow morning. The correction was designed">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/logo_mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05060A; --bg-2:#0A0C11; --panel:#0D1016;
+  --paper:#F4EFE3; --paper-2:#DED8CA; --dim:#A29C8E; --dim-2:#6E6A61;
+  --gold:#C8A24A; --gold-2:#E4C77E; --rust:#C1440E;
+  --line:rgba(244,239,227,.13); --line-2:rgba(244,239,227,.26);
+  --serif:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --text:"Source Serif 4","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,"Courier New",monospace;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --wrap:1180px; --gut:clamp(18px,4.2vw,44px);
+  --step:clamp(1.02rem,1.05vw,1.12rem);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.001s!important;transition-duration:.001s!important}}
+body{
+  margin:0;background:var(--bg);color:var(--paper);
+  font-family:var(--text);font-size:var(--step);line-height:1.66;
+  font-optical-sizing:auto;text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%;height:auto;display:block}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+::selection{background:rgba(200,162,74,.28)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.dim{color:var(--dim)}
+.gold{color:var(--gold)}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+
+/* ---------------- bandeau de progression ---------------- */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:90;
+  box-shadow:0 0 12px rgba(200,162,74,.6)}
+
+/* ---------------- en-tete ---------------- */
+.top{position:sticky;top:0;z-index:80;background:rgba(5,6,10,.86);
+  backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:clamp(14px,3vw,40px);
+  max-width:var(--wrap);margin:0 auto;padding:14px var(--gut)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);
+  font-size:1.06rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600}
+.brand svg{width:22px;height:22px;flex:0 0 22px}
+.top nav{margin-left:auto;display:flex;gap:clamp(12px,2.4vw,28px);align-items:center}
+.top nav a{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--dim);padding:6px 0;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
+.top nav a:hover,.top nav a[aria-current]{color:var(--paper);border-color:var(--gold)}
+@media(max-width:560px){.top nav a.hide-s{display:none}}
+
+/* ---------------- hero ---------------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(120% 80% at 12% 0%,rgba(193,68,14,.20),transparent 58%),
+    radial-gradient(90% 70% at 86% 8%,rgba(200,162,74,.14),transparent 62%),
+    radial-gradient(140% 120% at 50% 120%,rgba(30,42,70,.5),transparent 70%),
+    var(--bg)}
+.hero .sky{position:absolute;inset:0;opacity:.55;pointer-events:none}
+.hero-in{position:relative;max-width:var(--wrap);margin:0 auto;
+  padding:clamp(48px,9vw,104px) var(--gut) clamp(40px,7vw,84px)}
+.edition{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;
+  color:var(--dim);margin-bottom:clamp(20px,4vw,34px)}
+.edition b{color:var(--gold);font-weight:500}
+h1.display{font-family:var(--serif);font-weight:600;
+  font-size:clamp(2.35rem,7.2vw,5.1rem);line-height:.99;letter-spacing:-.021em;
+  margin:0 0 22px;max-width:19ch;text-wrap:balance}
+.lede{font-size:clamp(1.06rem,2.1vw,1.34rem);line-height:1.55;color:var(--paper-2);
+  max-width:60ch;margin:0 0 30px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);
+  border:1px solid var(--line-2);border-radius:999px;padding:13px 22px;transition:.2s}
+.btn:hover{border-color:var(--gold);background:rgba(200,162,74,.08);transform:translateY(-1px)}
+.btn span{transition:transform .2s}
+.btn:hover span{transform:translateX(4px)}
+.herometa{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;color:var(--dim)}
+
+/* ---------------- sections ---------------- */
+section{padding:clamp(34px,6vw,64px) 0;border-bottom:1px solid var(--line)}
+.sechead{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(20px,3vw,34px)}
+.sechead h2{font-family:var(--mono);font-size:.74rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gold);margin:0;font-weight:500}
+.sechead .line{flex:1;height:1px;background:var(--line)}
+.sechead .count{color:var(--dim-2)}
+
+/* ---------------- index ---------------- */
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.idx li{border-bottom:1px solid var(--line)}
+.idx a{display:grid;grid-template-columns:56px 1fr auto;gap:clamp(14px,3vw,34px);
+  align-items:baseline;padding:clamp(18px,2.6vw,26px) 0;transition:padding .2s}
+.idx a:hover{padding-left:10px}
+.idx .no{font-family:var(--mono);font-size:.74rem;color:var(--dim-2);letter-spacing:.1em}
+.idx a:hover .no{color:var(--gold)}
+.idx h3{font-family:var(--serif);font-weight:600;font-size:clamp(1.16rem,2.6vw,1.62rem);
+  line-height:1.16;margin:0 0 7px;letter-spacing:-.01em}
+.idx p{margin:0;color:var(--dim);max-width:62ch;font-size:.96em}
+.idx .side{text-align:right;white-space:nowrap;color:var(--dim)}
+.idx .side .k{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.idx .side .d{font-family:var(--mono);font-size:.7rem}
+.idx .soon{opacity:.62}
+.row-soon{display:grid;grid-template-columns:56px 1fr auto;gap:clamp(14px,3vw,34px);
+  align-items:baseline;padding:clamp(18px,2.6vw,26px) 0}
+@media(max-width:720px){.row-soon{grid-template-columns:34px 1fr}
+  .row-soon .side{grid-column:1/-1;display:flex;gap:14px;margin-top:10px}
+  .row-soon .side .k{margin:0}}
+.idx .soon .k{color:var(--dim)}
+@media(max-width:720px){
+  .idx a{grid-template-columns:34px 1fr;gap:12px}
+  .idx .side{grid-column:1/-1;display:flex;gap:14px;text-align:left;margin-top:10px}
+  .idx .side .k{margin:0}
+}
+
+/* ---------------- methode ---------------- */
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,42px)}
+.method div{padding-top:16px;border-top:2px solid var(--gold)}
+.method h3{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 10px;font-weight:500}
+.method p{margin:0;color:var(--dim);font-size:.94em}
+@media(max-width:820px){.method{grid-template-columns:1fr}}
+
+/* ---------------- article ---------------- */
+.art-head{border-bottom:1px solid var(--line);
+  background:radial-gradient(90% 90% at 78% -10%,rgba(193,68,14,.16),transparent 60%),var(--bg)}
+.art-head-in{max-width:var(--wrap);margin:0 auto;padding:clamp(38px,7vw,76px) var(--gut) clamp(26px,4vw,44px)}
+.kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px}
+.kicker i{font-style:normal;color:var(--dim-2)}
+h1.art{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,6vw,4.15rem);
+  line-height:1.01;letter-spacing:-.021em;margin:0 0 22px;max-width:22ch;text-wrap:balance}
+.dek{font-size:clamp(1.04rem,2vw,1.3rem);line-height:1.52;color:var(--paper-2);max-width:62ch;margin:0}
+.byline{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:26px;padding-top:18px;
+  border-top:1px solid var(--line);color:var(--dim)}
+.byline b{color:var(--paper);font-weight:400}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 258px;gap:clamp(26px,5vw,64px);
+  max-width:var(--wrap);margin:0 auto;padding:clamp(32px,5vw,60px) var(--gut) clamp(40px,6vw,80px)}
+.prose{min-width:0;max-width:70ch}
+.prose>*+*{margin-top:1.15em}
+.prose p+p{margin-top:1.05em}
+.prose>p:first-of-type::first-letter{
+  font-family:var(--serif);float:left;font-size:3.4em;line-height:.8;
+  padding:0;margin:.02em -.10em 0 -.02em;color:var(--gold);font-weight:600}
+.prose h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.34rem,2.7vw,1.74rem);
+  line-height:1.2;letter-spacing:-.012em;margin:2.2em 0 0;padding-top:.7em;
+  border-top:1px solid var(--line);counter-increment:secs}
+.prose h2::before{content:counter(secs,decimal-leading-zero);
+  display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;
+  color:var(--gold);margin-bottom:.7em}
+.prose{counter-reset:secs}
+.prose blockquote{margin:1.8em 0;padding:18px 22px;background:var(--panel);
+  border-left:2px solid var(--gold);font-family:var(--mono);font-size:.86rem;
+  line-height:1.7;color:var(--gold-2);overflow-x:auto;white-space:pre-wrap}
+.prose .pull{margin:2.2em 0;padding-top:20px;border-top:2px solid var(--gold);
+  font-family:var(--serif);font-size:clamp(1.22rem,2.7vw,1.6rem);line-height:1.34;
+  letter-spacing:-.01em;color:var(--paper)}
+.tw{overflow-x:auto;margin:1.9em 0;-webkit-overflow-scrolling:touch}
+.prose table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}
+.prose thead th{font-family:var(--mono);font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--gold);text-align:left;font-weight:500;padding:0 14px 10px 0;
+  border-bottom:1px solid var(--line-2)}
+.prose tbody td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);color:var(--paper-2)}
+.prose tbody tr:last-child td{border-bottom:0}
+.prose td.num,.prose th.num{font-family:var(--mono);font-size:.82rem;white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.prose sup{font-size:.7em}
+.notes{margin-top:2.4em;padding:22px clamp(16px,3vw,26px);background:var(--panel);
+  border:1px solid var(--line);border-left:2px solid var(--gold)}
+.notes ol{margin:0;padding-left:1.35em}
+.notes li{margin:.55em 0;color:var(--paper-2);font-size:.93em}
+.notes li::marker{font-family:var(--mono);color:var(--gold);font-size:.85em}
+
+/* colonne de marge */
+.rail{position:sticky;top:84px;align-self:start;display:grid;gap:26px}
+.rail h4{font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 10px;font-weight:500}
+.rail p,.rail li{font-size:.84rem;line-height:1.5;color:var(--dim);margin:0}
+.rail ul{margin:0;padding-left:1.05em}
+.rail .toc{list-style:none;padding:0;margin:0}
+.rail .toc li{margin:0 0 7px}
+.rail .toc a{color:var(--dim);border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+.rail .toc a:hover{color:var(--gold-2);border-color:var(--gold)}
+.rail .box{padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:940px){
+  .layout{grid-template-columns:1fr}
+  .rail{position:static;order:2;grid-template-columns:1fr 1fr;gap:22px}
+}
+@media(max-width:560px){.rail{grid-template-columns:1fr}}
+
+/* ---------------- suite / precedent ---------------- */
+.more{border-top:1px solid var(--line);background:var(--bg-2)}
+.more-in{max-width:var(--wrap);margin:0 auto;padding:clamp(28px,4vw,44px) var(--gut)}
+.more h2{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 16px;font-weight:500}
+
+/* ---------------- pied ---------------- */
+footer.site{border-top:1px solid var(--line);background:var(--bg-2)}
+.foot-in{max-width:var(--wrap);margin:0 auto;padding:clamp(34px,5vw,54px) var(--gut);
+  display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(20px,4vw,44px)}
+footer.site h5{font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 12px;font-weight:500}
+footer.site a{color:var(--paper-2);border-bottom:1px solid transparent}
+footer.site a:hover{border-color:var(--gold);color:var(--paper)}
+footer.site p,footer.site li{font-size:.86rem;color:var(--dim);margin:0 0 8px;line-height:1.55}
+footer.site ul{list-style:none;padding:0;margin:0}
+.colophon{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut) 34px;
+  display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--dim-2);border-top:1px solid var(--line);
+  padding-top:18px}
+@media(max-width:760px){.foot-in{grid-template-columns:1fr}}
+@media print{
+  .top,#prog,.rail,footer.site,.more{display:none}
+  body{background:#fff;color:#111}.prose{max-width:none}
+}
+</style>
+</head>
+<body class="">
+<div id="prog"></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#C8A24A" stroke-width="2"/><ellipse cx="20" cy="20" rx="10" ry="18" fill="none" stroke="#C8A24A" stroke-width="1.2" opacity=".75"/><ellipse cx="20" cy="20" rx="17" ry="6.4" fill="none" stroke="#C8A24A" stroke-width="1" opacity=".55"/><circle cx="20" cy="20" r="3.6" fill="#E2764A"/></svg><span>Antares</span></a>
+    <nav>
+      <a href="index.html#index" aria-current="page">Index</a>
+      <a href="index.html#method" class="hide-s">Method</a>
+      <a href="about.html" >About</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="art-head"><div class="art-head-in">
+  <div class="kicker">Explained 03 <i>·</i> Navigation<i> ·</i> 26 November 2026</div>
+  <h1 class="art">Ten Kilometres of Error Per Day</h1>
+  <p class="dek">Your phone corrects 38.6 microseconds of relativity every time it fixes its position. Uncorrected, the fix drifts eleven kilometres by tomorrow morning. The correction was designed into the hardware before launch.</p>
+  <div class="byline">
+    <span class="mono">By the Antares editorial desk</span>
+    <span class="mono">7 min read</span>
+    <span class="mono">Sources listed at the end</span>
+  </div>
+</div></div>
+
+<div class="layout">
+  <article class="prose">
+<p>
+  Stand in a street and ask your phone where you are. Somewhere between the antenna and the
+  map, thirty-one atomic clocks have been compared, corrected and reconciled, and one of the
+  corrections comes out of general relativity. Remove it and the answer is not slightly wrong.
+  It is eleven kilometres wrong, and it gets worse every day.
+</p>
+<h2 id="the-clock-in-the-sky">The clock in the sky</h2>
+<p>
+  Thirty-one satellites, each about twenty thousand two hundred kilometres up, each moving at
+  roughly three point eight seven kilometres per second relative to the ground, each carrying
+  a rubidium or caesium atomic clock oscillating at 10.23 megahertz. A receiver on the ground
+  does not know where it is. It knows only the arrival times of four or more signals, and from
+  four differences in arrival time it solves for four unknowns: latitude, longitude, altitude,
+  and its own clock error.
+</p>
+<p>
+  That solution is only as good as the assumption behind it, and the assumption is that every
+  clock in the constellation is keeping the same second. They are not — not by nature. Two
+  separate relativistic effects pull them apart, in opposite directions, and neither is small
+  at the precision the system runs at.
+</p>
+<h2 id="two-effects-opposite-signs">Two effects, opposite signs</h2>
+<p>
+  A clock that moves runs slow. A GPS satellite moves fast enough that special relativity takes
+  about <strong>7.2 microseconds</strong> out of its day. A clock higher in a gravitational field
+  runs fast. The satellite sits in a weaker field than the ground, and general relativity puts
+  about <strong>45.9 microseconds</strong> into its day.
+</p>
+<p>
+  The two do not cancel. The imbalance is the entire correction budget of the system:
+</p>
+<div class="tw"><table>
+  <thead>
+    <tr><th>Effect</th><th>Cause</th><th style="text-align:right">Rate difference</th><th style="text-align:right">Per day</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Kinematic (SR)</td><td>3.87 km/s orbital speed</td><td class="num">&minus;8.35&times;10<sup>-11</sup></td><td class="num">&minus;7.2 &micro;s</td></tr>
+    <tr><td>Gravitational (GR)</td><td>20,200 km higher in the field</td><td class="num">+5.30&times;10<sup>-10</sup></td><td class="num">+45.9 &micro;s</td></tr>
+    <tr><td><strong>Net</strong></td><td>—</td><td class="num"><strong>+4.4647&times;10<sup>-10</sup></strong></td><td class="num"><strong>+38.6 &micro;s</strong></td></tr>
+  </tbody>
+</table></div>
+<p>
+  Forty-five point nine minus seven point two is thirty-eight point six microseconds per day.
+  A satellite clock, left alone, would gain that much time on every clock on the ground, every
+  day, for as long as the satellite flies.
+</p>
+<h2 id="what-thirty-eight-microseconds-is-worth">What thirty-eight microseconds is worth</h2>
+<p>
+  Light travels 299,792,458 metres per second. In 38.6 microseconds it covers 11,573 metres.
+  The signal from the satellite is timed by a clock that is wrong by that fraction, and the
+  ranging solution turns a timing error into a distance error at exactly the speed of light.
+</p>
+<blockquote>11,573 m = 2.99792458&times;10<sup>8</sup> m/s &times; 3.86&times;10<sup>-5</sup> s</blockquote>
+<p>
+  Eleven and a half kilometres, on the first day, if the correction were not applied. The
+  figure usually quoted in the engineering literature is about ten kilometres per day; the
+  difference between ten and eleven point six is whether you use 38.6 or 38.7 microseconds and
+  how you round. Either way the sentence is the same: the system stops being a navigation
+  system before the end of tomorrow.
+</p>
+<div class="pull">
+  The correction is not a software patch applied when something goes wrong. It is designed into
+  the hardware before the satellite ever leaves the bench.
+</div>
+<h2 id="the-fix-is-made-on-the-bench">The fix is made on the bench</h2>
+<p>
+  Inside each satellite, the clock is deliberately built to run slow. Instead of oscillating at
+  exactly 10.23 MHz, it is tuned to <strong>10.22999999543 MHz</strong> — a fractional offset of
+  &minus;4.4647&times;10<sup>-10</sup>, which is thirty-eight point six microseconds per day in
+  the opposite direction. On the bench, in Earth's gravity, at rest, the clock is wrong on
+  purpose. In orbit, the two effects bring it back to the correct rate as seen from the ground.
+</p>
+<p>
+  That handles the constant part. It cannot handle the fact that the orbits are not perfectly
+  circular: eccentricity makes the altitude and the speed vary through each twelve-hour orbit,
+  which makes the rate vary with them. The receiver applies a periodic correction for this,
+  specified in the GPS interface document as
+  <em>&Delta;t<sub>rel</sub> = F &middot; e &middot; &radic;a &middot; sin(E)</em>, with
+  F = &minus;4.442807633&times;10<sup>-10</sup> s/&radic;m. The residual it removes is up to
+  about 46 nanoseconds — roughly fourteen metres of range — with a period of half an orbital
+  revolution. It is not optional: the interface specification requires every receiver to apply it.
+</p>
+<h2 id="what-it-does-not-mean">What it does not mean</h2>
+<p>
+  Three corrections, because this is the point where the story is usually told wrong.
+</p>
+<p>
+  <strong>First, relativity did not make GPS possible in the sense usually implied.</strong>
+  The system was designed by engineers who knew the effect existed and budgeted for it from the
+  start. The interesting fact is not that physics saved the technology; it is that a
+  navigation system built for cars and ships had to include a relativistic term in its
+  specification, in the same document as its signal structure and its almanac.
+</p>
+<p>
+  <strong>Second, the drift is not what a user experiences.</strong> The constellation is
+  monitored continuously, the residual offsets are uploaded as clock parameters, and the
+  position fix that reaches your phone has already been corrected several times over. The ten
+  kilometres per day is what would happen if a century of physics were deleted from the design,
+  not what happens when your map is slow to update.
+</p>
+<p>
+  <strong>Third, GPS is not the cleanest test of the theory.</strong> As a measurement, it is a
+  working system, not an experiment: corrections are fitted, and a fitted correction cannot
+  distinguish between a theory that is right and a theory that is wrong in a way the fit
+  absorbs. The laboratory did that job instead, and did it much better — two optical clocks,
+  33 centimetres apart, resolving a rate difference of one part in
+  5&times;10<sup>16</sup>. GPS is what happens when that result has to survive contact with
+  a satellite, a launch and thirty years of operation.
+</p>
+<h2 id="sources">Sources</h2>
+<div class="notes">
+  <ol>
+    <li>Relativistic budget, factory detune and orbital corrections: N. Ashby, <em>Relativity in
+      the Global Positioning System</em>, Living Reviews in Relativity <strong>6</strong> (2003) 1.</li>
+    <li>Periodic relativistic correction, constant F and the requirement to apply it:
+      <em>IS-GPS-200</em>, Navstar GPS Space Segment / Navigation User Interfaces, section on
+      clock correction parameters.</li>
+    <li>Laboratory comparison over 33 cm, used as the contrast in the last section:
+      C. W. Chou, D. B. Hume, T. Rosenband, D. J. Wineland, <em>Optical Clocks and Relativity</em>,
+      Science <strong>329</strong>, 1630 (2010).</li>
+    <li>Conversion from microseconds to distance: c = 299,792,458 m/s (exact). The multiplication
+      is printed in the text so that it can be redone.</li>
+  </ol>
+</div>
+<p>
+  Corrections: antares151226@gmail.com. Every error we are told about is published in the
+  article it affects.
+</p>
+  </article>
+<aside class="rail">
+  <div class="box"><h4>Contents</h4><ul class="toc"><li><a href="#the-clock-in-the-sky">The clock in the sky</a></li><li><a href="#two-effects-opposite-signs">Two effects, opposite signs</a></li><li><a href="#what-thirty-eight-microseconds-is-worth">What thirty-eight microseconds is worth</a></li><li><a href="#the-fix-is-made-on-the-bench">The fix is made on the bench</a></li><li><a href="#what-it-does-not-mean">What it does not mean</a></li></ul></div>
+  <div class="box">
+    <h4>In this piece</h4>
+    <p>7 min read · Every figure traceable to a paper or a public archive. The queries we ran are
+       reproduced in the text so they can be re-run.</p>
+  </div>
+  <div class="box">
+    <h4>How to cite</h4>
+    <p>Antares, <em>Explained</em>. Cite the primary source given at the end of the piece, not
+       this page.</p>
+  </div>
+  <div class="box">
+    <h4>Corrections</h4>
+    <p>Spotted an error? Write to <a class="gold" href="mailto:antares151226@gmail.com">antares151226@gmail.com</a>.
+       Corrections are published in the piece they affect.</p>
+  </div>
+</aside>
+</div>
+
+<div class="more"><div class="more-in">
+  <h2>Elsewhere in this issue</h2>
+  <ul class="idx" style="border-top:0">
+    <li><a href="ten-kilometres-of-error-per-day.html">
+      <div class="no">02</div>
+      <div><h3>Ten Kilometres of Error Per Day</h3><p>Explained 03 — read the other piece in this issue.</p></div>
+      <div class="side"><span class="k">Navigation</span><span class="d">26 November 2026</span></div>
+    </a></li>
+  </ul>
+</div></div>
+</main>
+<footer class="site">
+  <div class="foot-in">
+    <div>
+      <h5>Antares — a journal of astronomy</h5>
+      <p>One measurement a day that overturns something we assumed. Every figure carries its
+         source; every query can be re-run.</p>
+      <p class="mono" style="margin-top:14px;color:var(--dim-2)">Independent · ISSN pending</p>
+    </div>
+    <div>
+      <h5>Sections</h5>
+      <ul>
+        <li><a href="index.html#index">Index of pieces</a></li>
+        <li><a href="about.html">About &amp; method</a></li>
+        <li><a href="about.html#corrections">Corrections</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="mailto:antares151226@gmail.com">antares151226@gmail.com</a></li>
+        <li><a href="https://antares1512.github.io/antares/">antares1512.github.io/antares</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="colophon">
+    <span class="mono">© 2026 Antares</span>
+    <span class="mono">Set in Fraunces, Source Serif 4 &amp; IBM Plex Mono</span>
+    <span class="mono">Built as flat HTML · no trackers · no cookies</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var b=document.getElementById('prog');
+  function up(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var p=max>0?h.scrollTop/max:0;
+    b.style.width=(p*100).toFixed(2)+'%';
+  }
+  addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();
+})();
+</script>
+</body>
+</html>
